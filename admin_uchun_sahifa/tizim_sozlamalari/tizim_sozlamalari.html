@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tizim Sozlamalari</title>
+  <!-- Bootstrap va FontAwesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../tizim_sozlamalari/tizim_sozlamalari.css">
+  <!-- Font Awesome kutubxonasini ulash -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Modul CSS -->
+  <link rel="stylesheet" href="../tizim_sozlamalari/lokatsiya.css">
+  <link rel="stylesheet" href="../tizim_sozlamalari/ijtimoiy_tarmoqlar.css">
+  <link rel="stylesheet" href="../tizim_sozlamalari/ish_vaqti.css">
+  <link rel="stylesheet" href="../tizim_sozlamalari/xavfsizlik.css">
+      <style>
+      .logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;   /* Aylana shakl */
+  object-fit: cover;    /* Rasmni to‘liq joylashtirish */
+  border: 2px solid white; /* Dekorativ oq ramka (ixtiyoriy) */
+}
+    </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <img src="../../rasmlar/logo.jpg" alt="Logo" class="logo">
+        <h5>Med Smart</h5>
+        <small>Tizim sozlamalari</small>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="../admin_dashboard.html" class="menu-item">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Boshqaruv Panel</span>
+        </a>
+        <a href="../bemorlar/bemorlar_royxati.html" class="menu-item">
+          <i class="fas fa-user-injured"></i>
+          <span>Bemorlar Boshqaruvi</span>
+        </a>
+        <a href="../shifokorlar/shifokorlar_royxati.html" class="menu-item">
+          <i class="fas fa-user-md"></i>
+          <span>Shifokorlar Boshqaruvi</span>
+        </a>
+        <a href="../navbatlar/navbatlar.html" class="menu-item">
+          <i class="fas fa-calendar-check"></i>
+          <span>Navbatlar Boshqaruvi</span>
+        </a>
+        <a href="../xizmatlar/xizmatlar_royxati.html" class="menu-item">
+          <i class="fas fa-procedures"></i>
+          <span>Xizmatlar va Narxlar</span>
+        </a>
+        <a href="#" class="menu-item active">
+          <i class="fas fa-cogs"></i>
+          <span>Tizim Sozlamalari</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content p-4">
+      <!-- HEADER -->
+      <div class="content-header">
+        <div class="header-title">
+          <h4><i class="fas fa-cogs me-2"></i>Tizim Sozlamalari</h4>
+        </div>
+        <div class="user-panel">
+          <div class="user-info">
+            <div class="user-avatar">
+              <i class="fas fa-user-shield"></i>
+            </div>
+            <div class="user-details">
+              <div class="user-name" id="userName">Administrator</div>
+              <div class="user-role">Admin</div>
+            </div>
+          </div>
+          <button class="btn btn-logout" onclick="chiqish()">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- SETTINGS GRID -->
+      <div class="settings-grid">
+        <div class="setting-card" onclick="toggleModule(this)">
+          <i class="fas fa-map-marker-alt icon"></i>
+          <h5>Lokatsiya Sozlamalari</h5>
+          <p>Klinika joylashuvi va xarita integratsiyasi</p>
+        </div>
+        <div class="setting-card" onclick="toggleModule(this)">
+          <i class="fab fa-telegram icon"></i>
+          <h5>Ijtimoiy Tarmoqlar</h5>
+          <p>Telegram, Instagram, Facebook linklari</p>
+        </div>
+        <div class="setting-card" onclick="toggleModule(this)">
+          <i class="fas fa-clock icon"></i>
+          <h5>Ish Vaqti</h5>
+          <p>Bo‘limlar jadvali va bayram kunlari</p>
+        </div>
+        <div class="setting-card" onclick="toggleModule(this)">
+          <i class="fas fa-shield-alt icon"></i>
+          <h5>Xavfsizlik</h5>
+          <p>Rollar boshqaruvi, parol siyosati, navabtlar</p>
+        </div>
+      </div>
+
+      <!-- MODULE DETAILS -->
+      <div id="moduleDetails" class="module-details mt-4"></div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="../tizim_sozlamalari/tizim_sozlamalari.js"></script>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- Modul JS -->
+  <script src="../tizim_sozlamalari/lokatsiya.js"></script>
+  <script src="../tizim_sozlamalari/ijtimoiy_tarmoqlar.js"></script>
+  <script src="../tizim_sozlamalari/ish_vaqti.js"></script>
+  <script src="../tizim_sozlamalari/xavfsizlik.js"></script>
+</body>
+</html>

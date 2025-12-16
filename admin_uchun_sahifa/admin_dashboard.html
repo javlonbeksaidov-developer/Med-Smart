@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Med Smart - Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="../assets/css/uslub.css">
+    <link rel="stylesheet" href="../admin_uchun_sahifa/assets/css fayl/admin_dashboard.css">
+    <style>
+      .logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;   /* Aylana shakl */
+  object-fit: cover;    /* Rasmni to‘liq joylashtirish */
+  border: 2px solid white; /* Dekorativ oq ramka (ixtiyoriy) */
+}
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="../rasmlar/logo.jpg" alt="Logo" class="logo">
+                <h5>Med Smart</h5>
+                <small>Admin Panel</small>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Boshqaruv Panel</span>
+                </a>
+                <a href="./bemorlar/bemorlar_royxati.html" class="menu-item">
+                    <i class="fas fa-user-injured"></i>
+                    <span>Bemorlar Boshqaruvi</span>
+                </a>
+                <a href="../admin_uchun_sahifa/shifokorlar/shifokorlar_royxati.html" class="menu-item">
+                    <i class="fas fa-user-md"></i>
+                    <span>Shifokorlar Boshqaruvi</span>
+                </a>
+                <a href="../admin_uchun_sahifa/navbatlar/navbatlar.html" class="menu-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Navbatlar Boshqaruvi</span>
+                </a>
+                <a href="../admin_uchun_sahifa/xizmatlar/xizmatlar_royxati.html" class="menu-item">
+                    <i class="fas fa-procedures"></i>
+                    <span>Xizmatlar va Narxlar</span>
+                </a>
+                <a href="../admin_uchun_sahifa/tizim_sozlamalari/tizim_sozlamalari.html" class="menu-item">
+                    <i class="fas fa-cogs"></i>
+                    <span>Tizim Sozlamalari</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- HEADER -->
+            <div class="content-header">
+                <div class="header-title">
+                    <h4><i class="fas fa-tachometer-alt me-2"></i>Boshqaruv Paneli</h4>
+                </div>
+                <div class="user-panel">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="user-details">
+                            <div class="user-name" id="userName">Administrator</div>
+                            <div class="user-role">Admin</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-logout" onclick="chiqish()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STATISTIKA -->
+<div class="stats-grid">
+  <div class="stat-card" onclick="showDetail('bemor')">
+    <div class="stat-icon bg-primary"><i class="fas fa-user-injured"></i></div>
+    <div class="stat-info">
+      <h3 id="totalBemor">0</h3>
+      <p>Jami Bemorlar</p>
+    </div>
+  </div>
+  <div class="stat-card" onclick="showDetail('shifokor')">
+    <div class="stat-icon bg-success"><i class="fas fa-user-md"></i></div>
+    <div class="stat-info">
+      <h3 id="totalShifokor">0</h3>
+      <p>Shifokorlar</p>
+    </div>
+  </div>
+  <div class="stat-card" onclick="showDetail('bugun')">
+    <div class="stat-icon bg-warning"><i class="fas fa-calendar-check"></i></div>
+    <div class="stat-info">
+      <h3 id="bugunNavbat">0</h3>
+      <p>Bugungi Navbatlar</p>
+    </div>
+  </div>
+  <div class="stat-card" onclick="showDetail('oylik')">
+    <div class="stat-icon bg-info"><i class="fas fa-dollar-sign"></i></div>
+    <div class="stat-info">
+      <h3 id="oyNavbat">0</h3>
+      <p>Oylik Daromad</p>
+    </div>
+  </div>
+</div>
+
+            <!-- MODAL OYNACHA -->
+<div class="modal fade" id="detailModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable animate__animated animate__fadeInDown">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="detailTitle"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="detailContent" style="max-height:400px; overflow-y:auto;">
+        <!-- JS orqali to‘ldiriladi -->
+      </div>
+    </div>
+  </div>
+</div>
+
+            <!-- YANGI NAVBATLAR -->
+<div class="content-section">
+  <div class="section-header">
+    <h5>Yangi Navbatlar</h5>
+    <a href="../admin_uchun_sahifa/navbatlar/navbatlar.html" class="btn btn-primary">Barchasini Ko'rish</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Bemor</th>
+          <th>Shifokor</th>
+          <th>Sana</th>
+          <th>Vaqt</th>
+          <th>Holati</th>
+        </tr>
+      </thead>
+      <tbody id="latestNavbatlar">
+        <!-- JS orqali to‘ldiriladi -->
+      </tbody>
+    </table>
+  </div>
+</div>
+        </div>
+    </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    initDashboard();
+});
+
+// Dashboardni boshlash
+function initDashboard() {
+    checkAuthentication();
+    loadUserInfo();
+    updateStatistics();
+    loadLatestAppointments();
+    setupEventListeners();
+    loadMonthlyChart(); // Agar chart kerak bo'lsa
+}
+
+// Authentication tekshirish
+function checkAuthentication() {
+    const user = localStorage.getItem('foydalanuvchi');
+}
+
+// Foydalanuvchi ma'lumotlarini yuklash
+function loadUserInfo() {
+    const user = localStorage.getItem('foydalanuvchi');
+    const userName = localStorage.getItem('foydalanuvchiNomi') || user || 'Administrator';
+    
+    // DOM elementlarini tekshirish
+    const userNameElement = document.getElementById('userName');
+    if (userNameElement) {
+        userNameElement.textContent = userName;
+    }
+    
+    // Agar profil rasmi bo'lsa
+    const userAvatar = localStorage.getItem('userAvatar');
+    if (userAvatar) {
+        const avatarElement = document.querySelector('.user-avatar');
+        if (avatarElement) {
+            avatarElement.innerHTML = `<img src="${userAvatar}" alt="Admin" class="img-fluid rounded-circle">`;
+        }
+    }
+}
+
+// Chiqish funksiyasi
+function chiqish() {
+    Swal.fire({
+        title: 'Chiqishni tasdiqlaysizmi?',
+        text: "Tizimdan chiqishni xohlaysizmi?",
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Ha, chiqish',
+        cancelButtonText: 'Bekor qilish'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            // Faollik vaqtini saqlash
+            const lastActivity = {
+                logoutTime: new Date().toISOString(),
+                user: localStorage.getItem('foydalanuvchi')
+            };
+            localStorage.setItem('lastActivity', JSON.stringify(lastActivity));
+            
+            // Ma'lumotlarni tozalash
+            localStorage.removeItem('foydalanuvchi');
+            localStorage.removeItem('foydalanuvchiNomi');
+            
+            window.location.href = '../index.html';
+        }
+    });
+}
+
+// Statistika yangilash
+function updateStatistics() {
+    const bemorlar = JSON.parse(localStorage.getItem('bemorlar')) || [];
+    const shifokorlar = JSON.parse(localStorage.getItem('shifokorlar')) || [];
+    const navbatlar = JSON.parse(localStorage.getItem('navbatlar')) || [];
+
+    const bugun = new Date().toISOString().split('T')[0];
+    const bugunNavbat = navbatlar.filter(n => n.sana === bugun).length;
+    
+    // Oylik daromadni hisoblash
+    const today = new Date();
+    const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+    
+    const oyNavbat = navbatlar.filter(n => {
+        const d = new Date(n.sana);
+        return d >= startOfMonth && d <= endOfMonth;
+    }).length;
+    
+    // Oylik daromad (har navbat uchun o'rtacha 250,000 so'm)
+    const oylikDaromad = oyNavbat * 250000;
+    
+    // Faol bemorlar (so'nggi 30 kun ichida navbat olganlar)
+    const faolBemorlar = bemorlar.filter(b => {
+        const bemorNavbatlari = navbatlar.filter(n => n.bemor_fio === b.fio);
+        return bemorNavbatlari.some(n => {
+            const navbatSana = new Date(n.sana);
+            const diffTime = Math.abs(today - navbatSana);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays <= 30;
+        });
+    }).length;
+
+    // DOM elementlarini yangilash
+    setText('totalBemor', bemorlar.length);
+    setText('totalShifokor', shifokorlar.length);
+    setText('bugunNavbat', bugunNavbat);
+    setText('oyNavbat', oylikDaromad.toLocaleString('uz-UZ') + ' so\'m');
+    
+    // Qo'shimcha statistikalar uchun
+    updateAdditionalStats(faolBemorlar, bemorlar.length);
+}
+
+// Qo'shimcha statistikalar
+function updateAdditionalStats(faolBemorlar, totalBemorlar) {
+    // Faol bemorlar foizini hisoblash
+    const faolFoiz = totalBemorlar > 0 ? Math.round((faolBemorlar / totalBemorlar) * 100) : 0;
+    
+    // Bu ma'lumotlarni yashirin elementlarda saqlash yoki ko'rsatish
+    const statsContainer = document.querySelector('.stats-grid');
+    if (statsContainer) {
+        statsContainer.setAttribute('data-faol-bemor', faolBemorlar);
+        statsContainer.setAttribute('data-faol-foiz', faolFoiz);
+    }
+}
+
+// So'nggi navbatlarni yuklash
+function loadLatestAppointments() {
+    const navbatlar = JSON.parse(localStorage.getItem('navbatlar')) || [];
+    const shifokorlar = JSON.parse(localStorage.getItem('shifokorlar')) || [];
+    const bemorlar = JSON.parse(localStorage.getItem('bemorlar')) || [];
+    
+    // So'nggi 5 ta navbat (eng yangilari birinchi)
+    const latestNavbatlar = navbatlar
+        .sort((a, b) => new Date(b.sana + ' ' + b.vaqt) - new Date(a.sana + ' ' + a.vaqt))
+        .slice(0, 5);
+    
+    let html = '';
+    
+    if (latestNavbatlar.length === 0) {
+        html = `<tr>
+                    <td colspan="5" class="text-center py-4">
+                        <i class="fas fa-calendar-times fa-2x text-muted mb-2"></i>
+                        <p class="text-muted">Hozircha navbatlar mavjud emas</p>
+                    </td>
+                </tr>`;
+    } else {
+        latestNavbatlar.forEach(n => {
+            // Bemor va shifokor ma'lumotlarini olish
+            const bemor = bemorlar.find(b => b.fio === n.bemor_fio);
+            const shifokor = shifokorlar.find(s => s.fio === n.shifokor);
+            
+            const bemorTel = bemor ? bemor.telefon : 'Noma\'lum';
+            const shifokorMutaxassislik = shifokor ? shifokor.mutaxassislik : 'Noma\'lum';
+            
+            // Holatni aniqlash
+            let statusClass = 'bg-warning';
+            let statusText = 'Kutilmoqda';
+            
+            if (n.status === 'yakunlangan') {
+                statusClass = 'bg-success';
+                statusText = 'Yakunlangan';
+            } else if (n.status === 'bekor qilingan') {
+                statusClass = 'bg-danger';
+                statusText = 'Bekor qilingan';
+            }
+            
+            html += `<tr class="appointment-row" data-id="${n.id}" onclick="showAppointmentDetail('${n.id}')" style="cursor: pointer;">
+                       <td>
+                           <strong>${n.bemor_fio}</strong><br>
+                           <small class="text-muted">${bemorTel}</small>
+                       </td>
+                       <td>
+                           ${n.shifokor}<br>
+                           <small class="text-muted">${shifokorMutaxassislik}</small>
+                       </td>
+                       <td>${formatDate(n.sana)}</td>
+                       <td>${n.vaqt}</td>
+                       <td><span class="badge ${statusClass}">${statusText}</span></td>
+                     </tr>`;
+        });
+    }
+    
+    setHTML('latestNavbatlar', html);
+}
+
+// Modal ochish (batafsil ma'lumot)
+function showDetail(type) {
+    let title = '';
+    let content = '';
+    const bemorlar = JSON.parse(localStorage.getItem('bemorlar')) || [];
+    const shifokorlar = JSON.parse(localStorage.getItem('shifokorlar')) || [];
+    const navbatlar = JSON.parse(localStorage.getItem('navbatlar')) || [];
+    const bugun = new Date().toISOString().split('T')[0];
+
+    switch(type) {
+        case 'bemor':
+            title = "Jami Bemorlar (" + bemorlar.length + ")";
+            content = bemorlar.map(b => `
+                <div class="d-flex align-items-center mb-3 p-2 border rounded">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" 
+                         style="width: 40px; height: 40px;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="ms-3">
+                        <h6 class="mb-0">${b.fio}</h6>
+                        <small class="text-muted">${b.telefon || 'Telefon kiritilmagan'}</small>
+                        <br>
+                        <small>${b.email || 'Email kiritilmagan'}</small>
+                    </div>
+                </div>
+            `).join('');
+            break;
+            
+        case 'shifokor':
+            title = "Shifokorlar (" + shifokorlar.length + ")";
+            content = shifokorlar.map(s => `
+                <div class="d-flex align-items-center mb-3 p-2 border rounded">
+                    <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" 
+                         style="width: 40px; height: 40px;">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="ms-3">
+                        <h6 class="mb-0">${s.fio}</h6>
+                        <small class="text-muted">${s.mutaxassislik}</small>
+                        <br>
+                        <small>Ish tajribasi: ${s.ish_tajribasi || 'Noma\'lum'}</small>
+                    </div>
+                </div>
+            `).join('');
+            break;
+            
+        case 'bugun':
+            const bugunNavbatlari = navbatlar.filter(n => n.sana === bugun);
+            title = "Bugungi Navbatlar (" + bugunNavbatlari.length + ")";
+            content = bugunNavbatlari.length > 0 ? 
+                bugunNavbatlari.map(n => `
+                    <div class="d-flex justify-content-between align-items-center mb-2 p-2 border rounded">
+                        <div>
+                            <strong>${n.vaqt}</strong> - ${n.bemor_fio}
+                            <br>
+                            <small>${n.shifokor}</small>
+                        </div>
+                        <span class="badge ${n.status === 'yakunlangan' ? 'bg-success' : 'bg-warning'}">
+                            ${n.status || 'Kutilmoqda'}
+                        </span>
+                    </div>
+                `).join('') :
+                '<p class="text-center text-muted py-3">Bugun navbatlar yo\'q</p>';
+            break;
+            
+        case 'oylik':
+            const today = new Date();
+            const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+            const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+            
+            const oyNavbatlari = navbatlar.filter(n => {
+                const d = new Date(n.sana);
+                return d >= startOfMonth && d <= endOfMonth;
+            });
+            
+            const daromad = oyNavbatlari.length * 250000;
+            const oyNomi = today.toLocaleDateString('uz-UZ', { month: 'long' });
+            
+            title = `${oyNomi} oyi statistikasi`;
+            content = `
+                <div class="text-center">
+                    <h3 class="text-primary mb-3">${daromad.toLocaleString('uz-UZ')} so'm</h3>
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded">
+                                <h5>${oyNavbatlari.length}</h5>
+                                <small>Jami navbatlar</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded">
+                                <h5>250,000</h5>
+                                <small>O'rtacha narx</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <small class="text-muted">Har bir navbat uchun o'rtacha 250,000 so'm hisoblandi</small>
+                    </div>
+                </div>
+            `;
+            break;
+    }
+
+    document.getElementById('detailTitle').innerText = title;
+    document.getElementById('detailContent').innerHTML = content || 
+        "<p class='text-muted text-center py-4'>Ma'lumot topilmadi</p>";
+
+    const modal = new bootstrap.Modal(document.getElementById('detailModal'));
+    modal.show();
+}
+
+// Navbat batafsil ma'lumoti
+function showAppointmentDetail(appointmentId) {
+    const navbatlar = JSON.parse(localStorage.getItem('navbatlar')) || [];
+    const appointment = navbatlar.find(n => n.id === appointmentId);
+    
+    if (!appointment) return;
+    
+    Swal.fire({
+        title: 'Navbat ma\'lumotlari',
+        html: `
+            <div class="text-start">
+                <p><strong>Bemor:</strong> ${appointment.bemor_fio}</p>
+                <p><strong>Shifokor:</strong> ${appointment.shifokor}</p>
+                <p><strong>Sana:</strong> ${formatDate(appointment.sana)}</p>
+                <p><strong>Vaqt:</strong> ${appointment.vaqt}</p>
+                <p><strong>Holat:</strong> <span class="badge ${appointment.status === 'yakunlangan' ? 'bg-success' : 'bg-warning'}">${appointment.status || 'Kutilmoqda'}</span></p>
+                ${appointment.tavsif ? `<p><strong>Tavsif:</strong> ${appointment.tavsif}</p>` : ''}
+            </div>
+        `,
+        icon: 'info',
+        confirmButtonText: 'Yopish'
+    });
+}
+
+// Formatlash funksiyalari
+function formatDate(dateString) {
+    if (!dateString) return 'Noma\'lum';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('uz-UZ', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+}
+
+// Event listenerlarni sozlash
+function setupEventListeners() {
+    // Statistik kartalarga hover effekti
+    const statCards = document.querySelectorAll('.stat-card');
+    statCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+            this.style.transition = 'transform 0.3s ease';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Auto-refresh statistikalar (har 30 sekundda)
+    setInterval(updateStatistics, 30000);
+    
+    // Online statusni tekshirish
+    window.addEventListener('online', function() {
+        showToast('Internet ulandi', 'success');
+        updateStatistics();
+    });
+    
+    window.addEventListener('offline', function() {
+        showToast('Internet uzildi', 'warning');
+    });
+}
+
+// Toast bildirishnoma
+function showToast(message, type = 'info') {
+    // Agar Toastify yoki boshqa kutubxona bo'lsa, shuni ishlatish mumkin
+    // Oddiy variant:
+    const toast = document.createElement('div');
+    toast.className = `toast-alert alert alert-${type} alert-dismissible fade show`;
+    toast.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        min-width: 300px;
+    `;
+    toast.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    document.body.appendChild(toast);
+    
+    // 5 sekunddan keyin o'chirish
+    setTimeout(() => {
+        toast.remove();
+    }, 5000);
+}
+
+// Yordamchi funksiyalar
+function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+}
+
+function setHTML(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = value;
+}
+
+function getValue(id) {
+    const el = document.getElementById(id);
+    return el ? el.value : '';
+}
+
+function focusEl(id) {
+    const el = document.getElementById(id);
+    if (el) el.focus();
+}
+
+// Oylik grafik uchun (agar kerak bo'lsa)
+function loadMonthlyChart() {
+    // Bu yerda Chart.js yoki boshqa kutubxona orqali grafik yaratish mumkin
+    // Misol uchun:
+    const ctx = document.getElementById('monthlyChart');
+    if (ctx) {
+        // Chart yaratish kodi
+    }
+}
+</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

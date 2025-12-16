@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Bemor Panel - To'lovlar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/bemor_dashboard.css">
+  <link rel="stylesheet" href="../to'lov_tizimi/to'lov.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    /* Qo'shimcha CSS - Share tugmasi uchun */
+    .btn-share {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 6px rgba(40, 167, 69, 0.2);
+      margin: 0 5px;
+    }
+
+    .btn-share:hover {
+      background: linear-gradient(135deg, #218838 0%, #1ba87e 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 10px rgba(40, 167, 69, 0.3);
+    }
+
+    .social-share-buttons {
+      display: none;
+      margin-top: 15px;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .social-btn {
+      padding: 8px 15px;
+      border-radius: 6px;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .social-btn.telegram { background-color: #0088cc; }
+    .social-btn.whatsapp { background-color: #25D366; }
+    .social-btn.telegram:hover { background-color: #0077b5; }
+    .social-btn.whatsapp:hover { background-color: #1da851; }
+  </style>
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <img src="../../rasmlar/logo.jpg" alt="Logo" class="logo">
+      <h5>Med Smart</h5>
+      <small>Bemor Panel</small>
+    </div>
+    <nav class="sidebar-menu">
+      <a href="../bemor_dashboard.html" class="menu-item">
+        <i class="fas fa-tachometer-alt"></i><span>Asosiy Panel</span>
+      </a>
+      <a href="../navbatlarim/navbatlarim.html" class="menu-item">
+        <i class="fas fa-calendar-check"></i><span>Mening Navbatlarim</span>
+      </a>
+      <a href="../xizmatlar/xizmatlar_bulimi.html" class="menu-item">
+        <i class="fas fa-stethoscope"></i><span>Xizmatlar</span>
+      </a>
+      <a href="#" class="menu-item active">
+        <i class="fas fa-wallet"></i><span>To'lovlar</span>
+      </a>
+      <a href="../xabarlar/xabarlar.html" class="menu-item">
+        <i class="fas fa-envelope"></i><span>Xabarlar</span>
+      </a>
+      <a href="../sozlamalar/sozlamalar.html" class="menu-item">
+        <i class="fas fa-cog"></i><span>Sozlamalar</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <!-- HEADER -->
+    <div class="content-header">
+      <div class="header-title">
+        <h4><i class="fas fa-wallet me-2"></i>To'lovlar</h4>
+        <p class="mb-0 text-muted" id="currentDateTime"></p>
+      </div>
+      <div class="user-panel">
+        <div class="user-info">
+          <div class="user-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="user-details">
+            <div class="user-name" id="userName">Bemor Foydalanuvchi</div>
+            <div class="user-role">Bemor</div>
+          </div>
+        </div>
+        <button class="btn btn-logout" onclick="chiqish()">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- TO'LOVLAR SECTION -->
+    <div class="content-section">
+      <div class="section-header">
+        <h5>To'lovlar Ro'yxati</h5>
+        <p class="text-muted">Navbatlar uchun to'lovlaringiz</p>
+      </div>
+      <div id="tolovList" class="row"></div>
+    </div>
+
+    <!-- JAMI TO'LOV SUMYASI -->
+    <div class="summary-section">
+      <div class="summary-card">
+        <div class="summary-item">
+          <span>Jami to'lovlar:</span>
+          <span id="totalAmount">0 so'm</span>
+        </div>
+        <div class="summary-item">
+          <span>To'langan:</span>
+          <span id="paidAmount">0 so'm</span>
+        </div>
+        <div class="summary-item">
+          <span>Qarzdorlik:</span>
+          <span id="debtAmount">0 so'm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALLAR -->
+
+  <!-- Asosiy to'lov modal -->
+  <div id="paymentModal" class="modal">
+    <div class="modal-content">
+      <h4><i class="fas fa-cash-register me-2"></i>To'lov turini tanlang</h4>
+      <p class="text-muted" id="modalServiceName"></p>
+      
+      <!-- Tezkor to'lov tugmalari (faqat yangi navbat uchun) -->
+      <div id="quickPaymentButtons" class="quick-payment-buttons">
+        <button class="quick-pay-btn click" onclick="processPayment('Click')">
+          <i class="fas fa-bolt"></i> Click bilan tez to'lash
+        </button>
+        <button class="quick-pay-btn payme" onclick="processPayment('Payme')">
+          <i class="fas fa-wallet"></i> Payme bilan tez to'lash
+        </button>
+      </div>
+      
+      <div class="payment-options">
+        <div class="payment-box offline" onclick="selectOfflinePayment()">
+          <i class="fas fa-cash-register"></i>
+          <h5>Offline to'lov</h5>
+          <p>Kassada yoki klinikada to'lov qilish</p>
+        </div>
+        <div class="payment-box online" onclick="openOnlineModal()">
+          <i class="fas fa-credit-card"></i>
+          <h5>Online to'lov</h5>
+          <p>Karta yoki elektron to'lov tizimlari orqali</p>
+        </div>
+      </div>
+      
+      <button class="btn-later" onclick="closePaymentModal()">Keyinroq to'lash</button>
+    </div>
+  </div>
+
+  <!-- Online modal -->
+  <div id="onlineModal" class="modal">
+    <div class="modal-content">
+      <h4><i class="fas fa-credit-card me-2"></i>Online to'lov</h4>
+      <p id="onlineServiceInfo" class="text-muted"></p>
+      
+      <div class="payment-options">
+        <div class="payment-box click" onclick="processPayment('Click')">
+          <img src="../card_photo/clickcard.jpg" alt="Click" style="height:40px;">
+          <h5>Click</h5>
+        </div>
+
+        <div class="payment-box payme" onclick="processPayment('Payme')">
+          <img src="../card_photo/payme.png" alt="Payme" style="height:40px;">
+          <h5>Payme</h5>
+        </div>
+
+        <div class="payment-box visa" onclick="processPayment('Visa')">
+          <img src="../card_photo/visa.png" alt="Visa" style="height:40px;">
+          <h5>Visa</h5>
+        </div>
+
+        <div class="payment-box mastercard" onclick="processPayment('Mastercard')">
+          <img src="../card_photo/Mastercard.svg" alt="Mastercard" style="height:40px;">
+          <h5>Mastercard</h5>
+        </div>
+
+        <div class="payment-box uzcard" onclick="processPayment('Uzcard')">
+          <img src="../card_photo/uzcard.png" alt="Uzcard" style="height:40px;">
+          <h5>Uzcard</h5>
+        </div>
+
+        <div class="payment-box humo" onclick="processPayment('HUMO')">
+          <img src="../card_photo/humocard.png" alt="HUMO" style="height:40px;">
+          <h5>HUMO</h5>
+        </div>
+      </div>
+
+      <button class="btn-close" onclick="closeOnlineModal()">Orqaga</button>
+    </div>
+  </div>
+
+  <!-- Chek oynasi -->
+  <div id="receiptModal" class="modal">
+    <div class="modal-content">
+      <h4><i class="fas fa-receipt me-2"></i>To'lov cheki</h4>
+
+      <div class="receipt-box">
+        <p><strong>Chek raqami:</strong> <span id="receiptId"></span></p>
+        <p><strong>Sana:</strong> <span id="receiptDate"></span></p>
+        <hr>
+
+        <p><strong>Xizmat:</strong> <span id="receiptService"></span></p>
+        <p><strong>Doktor:</strong> <span id="receiptDoctor"></span></p>
+        <p><strong>Navbat vaqti:</strong> <span id="receiptAppointmentTime"></span></p>
+        <hr>
+
+        <!-- Xizmatlar ro'yxati -->
+        <table class="receipt-table">
+          <thead>
+            <tr>
+              <th>Xizmat nomi</th>
+              <th>Miqdor</th>
+              <th>Narx</th>
+              <th>Jami</th>
+            </tr>
+          </thead>
+          <tbody id="receiptItems">
+            <!-- Dinamik xizmatlar qo'shiladi -->
+          </tbody>
+        </table>
+
+        <hr>
+        <p><strong>Umumiy summa:</strong> <span id="receiptTotal"></span> so'm</p>
+        <p><strong>To'lov tizimi:</strong> <span id="receiptSystem"></span></p>
+        <p><strong>Status:</strong> <span id="receiptStatus">Kutmoqda...</span></p>
+
+        <!-- QR kod joyi -->
+        <div class="qr-box">
+          <div id="qrcode"></div>
+          <p style="font-size:0.9rem; color:#555;">Chekni tekshirish uchun QR kodni skanerlang</p>
+        </div>
+      </div>
+
+      <!-- Ijtimoiy tarmoqlar uchun tugmalar -->
+      <div id="socialShareButtons" class="social-share-buttons">
+        <button class="social-btn telegram" onclick="shareToSocial('telegram')">
+          <i class="fab fa-telegram"></i> Telegram
+        </button>
+        <button class="social-btn whatsapp" onclick="shareToSocial('whatsapp')">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </button>
+      </div>
+
+      <!-- Asosiy tugmalar -->
+      <div class="modal-buttons">
+        <button id="btnConfirm" class="btn-confirm" onclick="confirmPayment()">✅ To'lovni tasdiqlash</button>
+        <button id="btnShare" class="btn-share" onclick="shareReceipt()" style="display:none;">📤 Ulashish</button>
+        <button id="btnClose" class="btn-close" onclick="closeReceipt()">❌ Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QRCode.js kutubxonasini ulash -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    // Global o'zgaruvchilar
+    let currentPaymentData = null;
+    const userId = localStorage.getItem('userId') || 'user_' + Math.random().toString(36).substr(2, 9);
+
+    // DOM yuklanganda
+    document.addEventListener("DOMContentLoaded", () => {
+        // User ID saqlash agar mavjud bo'lmasa
+        if (!localStorage.getItem('userId')) {
+            localStorage.setItem('userId', userId);
+        }
+
+        // Foydalanuvchi nomini yuklash
+        const userName = localStorage.getItem('userName') || "Bemor Foydalanuvchi";
+        document.getElementById("userName").textContent = userName;
+        
+        // Joriy sanani ko'rsatish
+        document.getElementById("currentDateTime").textContent = new Date().toLocaleString();
+        
+        // To'lovlarni yuklash
+        loadTolovlar();
+        updateSummary();
+        
+        // NAVBATDAN KELGAN TO'LOVNI TEKSHIRISH VA OCHISH
+        checkAndOpenPaymentFromAppointment();
+    });
+
+    // Chiqish funksiyasi
+    function chiqish() {
+        if (confirm('Tizimdan chiqishni xohlaysizmi?')) {
+            localStorage.clear();
+            window.location.href = '../../index.html';
+        }
+    }
+
+    // ============================
+    // NAVBATDAN KELGAN TO'LOVNI TEKSHIRISH
+    // ============================
+
+    function checkAndOpenPaymentFromAppointment() {
+        // LocalStorage'dan navbat to'lov ma'lumotlarini olish
+        const pendingPayment = JSON.parse(localStorage.getItem('pendingAppointmentPayment'));
+        
+        if (pendingPayment) {
+            // Avval to'lovni ro'yxatga qo'shish
+            addPaymentFromAppointment(pendingPayment);
+            
+            // Keyin modalni ochish (1 soniya kutib)
+            setTimeout(() => {
+                openPaymentModalForAppointment(pendingPayment);
+                // Ma'lumotlarni tozalash
+                localStorage.removeItem('pendingAppointmentPayment');
+            }, 1000);
+        }
+    }
+
+    // Navbatdan kelgan to'lovni ro'yxatga qo'shish
+    function addPaymentFromAppointment(paymentData) {
+        let tolovlar = JSON.parse(localStorage.getItem('userPayments_' + userId)) || [];
+        
+        // To'lov mavjudligini tekshirish
+        const existingPayment = tolovlar.find(t => t.appointmentId === paymentData.appointmentId);
+        
+        if (!existingPayment) {
+            const newPayment = {
+                id: Date.now(),
+                appointmentId: paymentData.appointmentId,
+                service: paymentData.service,
+                doctor: paymentData.doctor,
+                date: paymentData.date,
+                time: paymentData.time,
+                amount: paymentData.amount,
+                status: "kutilmoqda",
+                paymentMethod: null,
+                paymentDate: null,
+                receiptId: null,
+                createdAt: new Date().toISOString()
+            };
+            
+            tolovlar.push(newPayment);
+            localStorage.setItem('userPayments_' + userId, JSON.stringify(tolovlar));
+            
+            // UI ni yangilash
+            loadTolovlar();
+            updateSummary();
+        }
+    }
+
+    // ============================
+    // NAVBATLARDAN TO'LOVLARNI YUKLASH
+    // ============================
+
+    function loadTolovlar() {
+        // 1. LocalStorage'dan navbatlarni olish
+        const appointments = JSON.parse(localStorage.getItem('userAppointments_' + userId)) || [];
+        
+        // 2. LocalStorage'dan to'lovlarni olish (agar mavjud bo'lsa)
+        let tolovlar = JSON.parse(localStorage.getItem('userPayments_' + userId)) || [];
+        
+        // 3. Agar to'lovlar mavjud bo'lmasa, navbatlardan yaratish
+        if (tolovlar.length === 0) {
+            tolovlar = createPaymentsFromAppointments(appointments);
+            localStorage.setItem('userPayments_' + userId, JSON.stringify(tolovlar));
+        }
+        
+        // 4. To'lovlarni ko'rsatish
+        displayTolovlar(tolovlar);
+    }
+
+    // Navbatlardan to'lovlar yaratish
+    function createPaymentsFromAppointments(appointments) {
+        const payments = [];
+        
+        appointments.forEach((appointment, index) => {
+            // Faqat kelgusi va to'lanmagan navbatlar uchun to'lov yaratish
+            if (appointment.status === 'upcoming' && appointment.paymentStatus !== 'paid') {
+                const payment = {
+                    id: Date.now() + index,
+                    appointmentId: appointment.id,
+                    service: appointment.service,
+                    doctor: appointment.doctor,
+                    date: appointment.date,
+                    time: appointment.time,
+                    amount: appointment.serviceDetails?.narx || 0,
+                    status: "kutilmoqda",
+                    paymentMethod: null,
+                    paymentDate: null,
+                    receiptId: null
+                };
+                payments.push(payment);
+            }
+        });
+        
+        return payments;
+    }
+
+    // To'lovlarni ekranga chiqarish
+    function displayTolovlar(tolovlar) {
+        const container = document.getElementById("tolovList");
+        container.innerHTML = "";
+
+        if (tolovlar.length === 0) {
+            container.innerHTML = `
+                <div class="col-12">
+                    <div class="card empty-card">
+                        <i class="fas fa-wallet" style="font-size: 48px; color: #6c757d;"></i>
+                        <h5>Hozircha to'lovlar mavjud emas</h5>
+                        <p class="text-muted">Navbat olingandan so'ng to'lovlar shu yerda ko'rinadi</p>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        tolovlar.forEach(t => {
+            const statusClass = t.status === "to'langan" ? "bg-success" : 
+                              t.status === "offline tanlangan" ? "bg-info" : "bg-warning";
+            
+            const statusText = t.status === "to'langan" ? "To'langan" : 
+                              t.status === "offline tanlangan" ? "Offline tanlangan" : "To'lanishi kerak";
+
+            container.innerHTML += `
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 payment-card">
+                        <div class="card-header">
+                            <h6><i class="fas fa-stethoscope me-2"></i>${t.service}</h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="doctor-info"><i class="fas fa-user-md me-2"></i>${t.doctor}</p>
+                            <p class="date-info"><i class="fas fa-calendar me-2"></i>${formatDate(t.date)} ${t.time}</p>
+                            <p class="amount-info"><i class="fas fa-money-bill-wave me-2"></i><strong>${t.amount.toLocaleString()} so'm</strong></p>
+                            <div class="status-badge">
+                                <span class="badge ${statusClass}">
+                                    ${statusText}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            ${t.status !== "to'langan" ? 
+                                `<button class="btn-pay" onclick="openPaymentModal(${t.id})">
+                                    <i class="fas fa-credit-card me-1"></i>To'lash
+                                </button>` : 
+                                `<button class="btn-receipt" onclick="viewReceipt(${t.id})">
+                                    <i class="fas fa-receipt me-1"></i>Chekni ko'rish
+                                </button>`
+                            }
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    // Jami to'lovlarni hisoblash
+    function updateSummary() {
+        const tolovlar = JSON.parse(localStorage.getItem('userPayments_' + userId)) || [];
+        
+        let total = 0;
+        let paid = 0;
+        
+        tolovlar.forEach(t => {
+            total += t.amount;
+            if (t.status === "to'langan") {
+                paid += t.amount;
+            }
+        });
+        
+        const debt = total - paid;
+        
+        document.getElementById("totalAmount").textContent = total.toLocaleString() + " so'm";
+        document.getElementById("paidAmount").textContent = paid.toLocaleString() + " so'm";
+        document.getElementById("debtAmount").textContent = debt.toLocaleString() + " so'm";
+        
+        // Qarzdorlikni qizil rangga o'zgartirish
+        const debtElement = document.getElementById("debtAmount");
+        if (debt > 0) {
+            debtElement.style.color = "#dc3545";
+            debtElement.style.fontWeight = "bold";
+        } else {
+            debtElement.style.color = "#28a745";
+        }
+    }
+
+    // ============================
+    // TO'LOV MODALLARI
+    // ============================
+
+    // Navbatdan kelgan to'lov modalini ochish
+    function openPaymentModalForAppointment(paymentData) {
+        currentPaymentData = paymentData;
+        
+        document.getElementById("modalServiceName").textContent = 
+            `${paymentData.service} - ${paymentData.amount.toLocaleString()} so'm`;
+        
+        const modal = document.getElementById("paymentModal");
+        modal.style.display = "flex";
+        modal.classList.add("new-appointment-payment");
+        
+        document.getElementById("quickPaymentButtons").style.display = "flex";
+    }
+
+    // To'lov modalini ochish (oddiy)
+    function openPaymentModal(paymentId) {
+        const tolovlar = JSON.parse(localStorage.getItem('userPayments_' + userId)) || [];
+        const payment = tolovlar.find(t => t.id === paymentId);
+        
+        if (!payment) {
+            alert("To'lov topilmadi!");
+            return;
+        }
+        
+        currentPaymentData = payment;
+        
+        document.getElementById("modalServiceName").textContent = 
+            payment.service + " - " + payment.amount.toLocaleString() + " so'm";
+        
+        document.getElementById("quickPaymentButtons").style.display = "none";
+        
+        const modal = document.getElementById("paymentModal");
+        modal.style.display = "flex";
+        modal.classList.remove("new-appointment-payment");
+    }
+
+    // Asosiy modalni yopish
+    function closePaymentModal() {
+        const modal = document.getElementById("paymentModal");
+        modal.style.display = "none";
+        modal.classList.remove("new-appointment-payment");
+        currentPaymentData = null;
+        
+        document.getElementById("quickPaymentButtons").style.display = "none";
+    }
+
+    // Offline to'lov tanlash
+    function selectOfflinePayment() {
+        if (!currentPaymentData) return;
+        
+        let tolovlar = JSON.parse(localStorage.getItem('userPayments_' + userId)) || [];
+        let appointments = JSON.parse(localStorage.getItem('userAppointments_' + userId)) || [];
+        
+        // To'lovni yangilash
+        tolovlar = tolovlar.map(t => {
+            if (t.id === currentPaymentData.id) {
+                return {
+                    ...t,
+                    status: "offline tanlangan",
+                    paymentMethod: "offline",
+                    paymentDate: new Date().toISOString()
+                };
+            }
+            return t;
+        });
+        
+        // Navbatni yangilash
+        appointments = appointments.map(a => {
+            if (a.id === currentPaymentData.appointmentId) {
+                return {
+                    ...a,
+                    paymentStatus: "offline_selected"
+                };
+            }
+            return a;
+        });
+        
+        localStorage.setItem('userPayments_' + userId, JSON.stringify(tolovlar));
+        localStorage.setItem('userAppointments_' + userId, JSON.stringify(appointments));
+        
+        closePaymentModal();
+        
+        alert("Offline to'lov tanlandi. Kassaga murojaat qiling.");
+        loadTolovlar();
+        updateSummary();
+    }
+
+    // Online modalni ochish
+    function openOnlineModal() {
+        if (!currentPaymentData) return;
+        
+        document.getElementById("onlineServiceInfo").textContent = 
+            `${currentPaymentData.service} - ${currentPaymentData.amount.toLocaleString()} so'm`;
+        
+        document.getElementById("paymentModal").style.display = "none";
+        document.getElementById("onlineModal").style.display = "flex";
+    }
+
+    // Online modalni yopish
+    function closeOnlineModal() {
+        document.getElementById("onlineModal").style.display = "none";
+        document.getElementById("paymentModal").style.display = "flex";
+    }
+
+    // ============================
+    // TO'LOV JARAYONI
+    // ============================
+
+    // To'lov qilish
+    function processPayment(system) {
+        if (!currentPaymentData) return;
+        
+        createReceipt(system);
+        closeOnlineModal();
+    }
+
+    // Chek yaratish
+    function createReceipt(paymentSystem) {
+        const receiptId = "RCP-" + Date.now();
+        const now = new Date();
+        
+        document.getElementById("receiptId").textContent = receiptId;
+        document.getElementById("receiptDate").textContent = now.toLocaleString();
+        document.getElementById("receiptService").textContent = currentPaymentData.service;
+        document.getElementById("receiptDoctor").textContent = currentPaymentData.doctor;
+        document.getElementById("receiptAppointmentTime").textContent = 
+            `${formatDate(currentPaymentData.date)} ${currentPaymentData.time}`;
+        document.getElementById("receiptSystem").textContent = paymentSystem;
+        
+        const tbody = document.getElementById("receiptItems");
+        tbody.innerHTML = `
+            <tr>
+                <td>${currentPaymentData.service}</td>
+                <td>1</td>
+                <td>${currentPaymentData.amount.toLocaleString()} so'm</td>
+                <td>${currentPaymentData.amount.toLocaleString()} so'm</td>
+            </tr>
+        `;
+        
+        document.getElementById("receiptTotal").textContent = currentPaymentData.amount.toLocaleString();
+        
+        const qrBox = document.getElementById("qrcode");
+        qrBox.innerHTML = "";
+        new QRCode(qrBox, {
+            text: `To'lov ID: ${receiptId}\nXizmat: ${currentPaymentData.service}\nSumma: ${currentPaymentData.amount} so'm\nSana: ${now.toLocaleDateString()}\nTizim: ${paymentSystem}\nNavbat ID: ${currentPaymentData.appointmentId || 'N/A'}`,
+            width: 120,
+            height: 120
+        });
+        
+        document.getElementById("receiptModal").style.display = "flex";
+        
+        // Ulashish tugmalarini yashirish
+        document.getElementById("socialShareButtons").style.display = "none";
+    }
+
+    // To'lovni tasdiqlash
+    function confirmPayment() {
+        if (!currentPaymentData) return;
+        
+        let tolovlar = JSON.parse(localStorage.getItem('userPayments_' + userId)) || [];
+        let appointments = JSON.parse(localStorage.getItem('userAppointments_' + userId)) || [];
+        
+        tolovlar = tolovlar.map(t => {
+            if (t.id === currentPaymentData.id) {
+                return {
+                    ...t,
+                    status: "to'langan",
+                    paymentMethod: document.getElementById("receiptSystem").textContent,
+                    paymentDate: new Date().toISOString(),
+                    receiptId: document.getElementById("receiptId").textContent
+                };
+            }
+            return t;
+        });
+        
+        appointments = appointments.map(a => {
+            if (a.id === currentPaymentData.appointmentId) {
+                return {
+                    ...a,
+                    paymentStatus: "paid",
+                    paymentDate: new Date().toISOString()
+                };
+            }
+            return a;
+        });
+        
+        localStorage.setItem('userPayments_' + userId, JSON.stringify(tolovlar));
+        localStorage.setItem('userAppointments_' + userId, JSON.stringify(appointments));
+        
+        document.getElementById("receiptStatus").textContent = "To'landi ✅";
+        
+        document.getElementById("btnConfirm").style.display = "none";
+        document.getElementById("btnShare").style.display = "inline-block";
+        document.getElementById("socialShareButtons").style.display = "flex";
+        
+        alert(`✅ To'lov muvaffaqiyatli amalga oshirildi!\n\nChekni boshqalar bilan ulashish uchun "Ulashish" tugmasini bosing.`);
+    }
+
+    // Chekni ko'rish
+    function viewReceipt(paymentId) {
+        const tolovlar = JSON.parse(localStorage.getItem('userPayments_' + userId)) || [];
+        const payment = tolovlar.find(t => t.id === paymentId);
+        
+        if (!payment || !payment.receiptId) {
+            alert("Chek topilmadi!");
+            return;
+        }
+        
+        currentPaymentData = payment;
+        
+        document.getElementById("receiptId").textContent = payment.receiptId;
+        document.getElementById("receiptDate").textContent = new Date(payment.paymentDate).toLocaleString();
+        document.getElementById("receiptService").textContent = payment.service;
+        document.getElementById("receiptDoctor").textContent = payment.doctor;
+        document.getElementById("receiptAppointmentTime").textContent = `${formatDate(payment.date)} ${payment.time}`;
+        document.getElementById("receiptSystem").textContent = payment.paymentMethod;
+        document.getElementById("receiptTotal").textContent = payment.amount.toLocaleString();
+        document.getElementById("receiptStatus").textContent = "To'landi ✅";
+        
+        const tbody = document.getElementById("receiptItems");
+        tbody.innerHTML = `
+            <tr>
+                <td>${payment.service}</td>
+                <td>1</td>
+                <td>${payment.amount.toLocaleString()} so'm</td>
+                <td>${payment.amount.toLocaleString()} so'm</td>
+            </tr>
+        `;
+        
+        const qrBox = document.getElementById("qrcode");
+        qrBox.innerHTML = "";
+        new QRCode(qrBox, {
+            text: `To'lov ID: ${payment.receiptId}\nXizmat: ${payment.service}\nSumma: ${payment.amount} so'm\nSana: ${new Date(payment.paymentDate).toLocaleDateString()}\nTizim: ${payment.paymentMethod}`,
+            width: 120,
+            height: 120
+        });
+        
+        document.getElementById("btnConfirm").style.display = "none";
+        document.getElementById("btnShare").style.display = "inline-block";
+        document.getElementById("socialShareButtons").style.display = "flex";
+        
+        document.getElementById("receiptModal").style.display = "flex";
+    }
+
+    // Chek modalini yopish
+    function closeReceipt() {
+        document.getElementById("receiptModal").style.display = "none";
+        
+        document.getElementById("btnConfirm").style.display = "inline-block";
+        document.getElementById("btnShare").style.display = "none";
+        document.getElementById("socialShareButtons").style.display = "none";
+        document.getElementById("receiptStatus").textContent = "Kutmoqda...";
+        
+        loadTolovlar();
+        updateSummary();
+        
+        currentPaymentData = null;
+    }
+
+    // ============================
+    // ULASHISH FUNKSIYALARI (YANGI)
+    // ============================
+
+    // Asosiy ulashish funksiyasi
+    function shareReceipt() {
+        if (!currentPaymentData) return;
+        
+        const receiptId = document.getElementById("receiptId").textContent;
+        const service = currentPaymentData.service;
+        const amount = currentPaymentData.amount.toLocaleString();
+        const doctor = currentPaymentData.doctor;
+        const date = document.getElementById("receiptDate").textContent;
+        const paymentSystem = document.getElementById("receiptSystem").textContent;
+        
+        const shareText = `📋 Med Smart To'lov Cheki\n\n` +
+                         `🆔 Chek raqami: ${receiptId}\n` +
+                         `🏥 Xizmat: ${service}\n` +
+                         `💰 Summa: ${amount} so'm\n` +
+                         `👨‍⚕️ Doktor: ${doctor}\n` +
+                         `📅 Sana: ${date}\n` +
+                         `💳 To'lov tizimi: ${paymentSystem}\n\n` +
+                         `✅ To'lov muvaffaqiyatli amalga oshirildi!\n` +
+                         `#MedSmart #TolovCheki`;
+        
+        // Web Share API (zamonaviy brauzerlar uchun)
+        if (navigator.share) {
+            navigator.share({
+                title: `To'lov cheki #${receiptId}`,
+                text: shareText,
+                url: window.location.href
+            })
+            .then(() => console.log('Chek muvaffaqiyatli ulashildi'))
+            .catch((error) => {
+                console.error('Ulashishda xatolik:', error);
+                copyToClipboard(shareText);
+            });
+        } else {
+            // Clipboard API
+            copyToClipboard(shareText);
+        }
+    }
+
+    // Ijtimoiy tarmoqlarga ulashish
+    function shareToSocial(platform) {
+        const receiptId = document.getElementById("receiptId").textContent;
+        const service = currentPaymentData.service;
+        const amount = currentPaymentData.amount.toLocaleString();
+        
+        let shareUrl = '';
+        let message = `Med Smart orqali to'lov qildim: ${service} - ${amount} so'm. Chek raqami: ${receiptId}`;
+        
+        switch(platform) {
+            case 'telegram':
+                shareUrl = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(message)}`;
+                break;
+            case 'whatsapp':
+                shareUrl = `https://wa.me/?text=${encodeURIComponent(message + ' ' + window.location.href)}`;
+                break;
+            default:
+                return;
+        }
+        
+        window.open(shareUrl, '_blank', 'width=600,height=400');
+    }
+
+    // Clipboardga nusxalash funksiyasi
+    function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    alert("✅ Chek ma'lumotlari nusxalandi! Endi uni xabar yoki ijtimoiy tarmoqlarga joylashingiz mumkin.");
+                })
+                .catch(err => {
+                    console.error('Clipboard API xatosi:', err);
+                    fallbackCopyToClipboard(text);
+                });
+        } else {
+            fallbackCopyToClipboard(text);
+        }
+    }
+
+    // Eski brauzerlar uchun fallback funksiya
+    function fallbackCopyToClipboard(text) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-999999px";
+        textArea.style.top = "-999999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+            const successful = document.execCommand('copy');
+            if (successful) {
+                alert("✅ Chek ma'lumotlari nusxalandi! Endi uni xabar yoki ijtimoiy tarmoqlarga joylashingiz mumkin.");
+            } else {
+                alert("❌ Nusxalash muvaffaqiyatsiz. Iltimos, matnni qo'lda nusxalang:\n\n" + text);
+            }
+        } catch (err) {
+            console.error('Nusxalashda xatolik:', err);
+            alert("❌ Nusxalash muvaffaqiyatsiz. Iltimos, matnni qo'lda nusxalang:\n\n" + text);
+        }
+        
+        document.body.removeChild(textArea);
+    }
+
+    // ============================
+    // YORDAMCHI FUNKSIYALAR
+    // ============================
+
+    // Sanani formatlash
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        return date.toLocaleDateString('uz-UZ', options);
+    }
+  </script>
+
+</body>
+</html>

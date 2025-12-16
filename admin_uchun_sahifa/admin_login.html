@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login</title>
+  <style>
+    /* Sahifa markazlashtirish */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0f172a;
+      font-family: Arial, sans-serif;
+    }
+
+    /* From Uiverse.io by shadyeljokers */ 
+    .container {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .container span {
+      position: absolute;
+      left: 0;
+      width: 32px;
+      height: 6px;
+      background: #2c4766;
+      border-radius: 80px;
+      transform-origin: 200px;
+      transform: rotate(calc(var(--i) * (360deg / 50)));
+      animation: blink 3s linear infinite;
+      animation-delay: calc(var(--i) * (3s / 50));
+    }
+
+    @keyframes blink {
+      0% { background: #0ef; }
+      25% { background: #2c4766; }
+    }
+
+    .login-box {
+      position: absolute;
+      width: 80%;
+      max-width: 300px;
+      z-index: 1;
+      padding: 20px;
+      border-radius: 20px;
+    }
+
+    form {
+      width: 85%;
+      padding: 0 10px;
+    }
+
+    h2 {
+      font-size: 1.8em;
+      color: #0ef;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .input-box {
+      position: relative;
+      margin: 15px 0;
+    }
+
+    input {
+      width: 100%;
+      height: 45px;
+      background: transparent;
+      border: 2px solid #2c4766;
+      outline: none;
+      border-radius: 40px;
+      font-size: 1em;
+      color: #fff;
+      padding: 0 15px;
+      transition: 0.5s ease;
+    }
+
+    input:focus {
+      border-color: #0ef;
+    }
+
+    input[value]:not([value=""]) ~ label,
+    input:focus ~ label {
+      top: -10px;
+      font-size: 0.8em;
+      background: #1f293a;
+      padding: 0 6px;
+      color: #0ef;
+    }
+
+    label {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      transform: translateY(-50%);
+      font-size: 1em;
+      pointer-events: none;
+      transition: 0.5s ease;
+      color: #fff;
+    }
+
+    .forgot-pass {
+      margin: -10px 0 10px;
+      text-align: center;
+    }
+
+    .forgot-pass a {
+      font-size: 0.85em;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .btn {
+      width: 90%;
+      height: 45px;
+      background: #0ef;
+      border: none;
+      outline: none;
+      border-radius: 40px;
+      cursor: pointer;
+      font-size: 1em;
+      color: #1f293a;
+      font-weight: 600;
+      margin-left: 24px;
+    }
+
+    .btn:hover {
+      background: #3f1fc0;
+      color: #fff;
+    }
+
+    .signup-link {
+      margin: 10px 0;
+      text-align: center;
+    }
+
+    .signup-link a {
+      font-size: 1em;
+      color: #0ef;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    /* ===== FULL RESPONSIVE SCALE SYSTEM ===== */
+
+:root {
+  --ui-scale: 1;
+}
+
+/* Katta monitorlar */
+@media (min-width: 1400px) {
+  :root {
+    --ui-scale: 1.15;
+  }
+}
+
+/* Standart desktop */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  :root {
+    --ui-scale: 1;
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --ui-scale: 0.9;
+  }
+}
+
+/* Telefon */
+@media (max-width: 767px) {
+  :root {
+    --ui-scale: 0.8;
+  }
+}
+
+/* Juda kichik telefon */
+@media (max-width: 480px) {
+  :root {
+    --ui-scale: 0.7;
+  }
+}
+
+/* APPLY SCALE */
+.container {
+  transform: scale(var(--ui-scale));
+  transform-origin: center;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Login container -->
+  <div class="container">
+    <div class="login-box">
+      <h2>Admin ko'prigi</h2>
+      <form id="adminForm">
+        <div class="input-box">
+          <input id="username" required type="email" placeholder=" " />
+          <label>Email</label>
+        </div>
+        <div class="input-box">
+          <input id="password" required type="password" placeholder=" " />
+          <label>Parol</label>
+        </div>
+        <div class="forgot-pass">
+          <a href="#">Faqat admin uchun kirish</a>
+        </div>
+        <button class="btn" type="submit">Kirish</button>
+        <div class="signup-link">
+          <a href="../index.html">Orqaga</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Dekorativ spanlar -->
+    <span style="--i:0;"></span>
+    <span style="--i:1;"></span>
+    <span style="--i:2;"></span>
+    <span style="--i:3;"></span>
+    <span style="--i:4;"></span>
+    <span style="--i:5;"></span>
+    <span style="--i:6;"></span>
+    <span style="--i:7;"></span>
+    <span style="--i:8;"></span>
+    <span style="--i:9;"></span>
+    <span style="--i:10;"></span>
+    <span style="--i:11;"></span>
+    <span style="--i:12;"></span>
+    <span style="--i:13;"></span>
+    <span style="--i:14;"></span>
+    <span style="--i:15;"></span>
+    <span style="--i:16;"></span>
+    <span style="--i:17;"></span>
+    <span style="--i:18;"></span>
+    <span style="--i:19;"></span>
+    <span style="--i:20;"></span>
+    <span style="--i:21;"></span>
+    <span style="--i:22;"></span>
+    <span style="--i:23;"></span>
+    <span style="--i:24;"></span>
+    <span style="--i:25;"></span>
+    <span style="--i:26;"></span>
+    <span style="--i:27;"></span>
+    <span style="--i:28;"></span>
+    <span style="--i:29;"></span>
+    <span style="--i:30;"></span>
+    <span style="--i:31;"></span>
+    <span style="--i:32;"></span>
+    <span style="--i:33;"></span>
+    <span style="--i:34;"></span>
+    <span style="--i:35;"></span>
+    <span style="--i:36;"></span>
+    <span style="--i:37;"></span>
+    <span style="--i:38;"></span>
+    <span style="--i:39;"></span>
+    <span style="--i:40;"></span>
+    <span style="--i:41;"></span>
+    <span style="--i:42;"></span>
+    <span style="--i:43;"></span>
+    <span style="--i:44;"></span>
+    <span style="--i:45;"></span>
+    <span style="--i:46;"></span>
+    <span style="--i:47;"></span>
+    <span style="--i:48;"></span>
+    <span style="--i:49;"></span>
+  </div>
+
+<script>
+  const adminForm = document.getElementById("adminForm");
+
+  adminForm.onsubmit = (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    // Oddiy tekshiruv
+    if (email === "admin@medsmart.uz" && password === "123456") {
+      window.location.href = "../admin_uchun_sahifa/admin_dashboard.html"; // to‘g‘ri bo‘lsa admin sahifasiga o‘tadi
+    } else {
+      alert("Login yoki parol noto‘g‘ri!");
+    }
+  };
+</script>
+
+</body>
+</html>

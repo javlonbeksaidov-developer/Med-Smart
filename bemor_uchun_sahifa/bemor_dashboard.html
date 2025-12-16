@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Bemor Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../bemor_uchun_sahifa/css/bemor_dashboard.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-header">
+    <img src="../../rasmlar/logo.jpg" alt="Logo" class="logo">
+    <h5>Med Smart</h5>
+    <small>Bemor Panel</small>
+  </div>
+  
+  <nav class="sidebar-menu">
+    <a href="#" class="menu-item active">
+      <i class="fas fa-tachometer-alt"></i>
+      <span>Asosiy Panel</span>
+    </a>
+    <a href="../bemor_uchun_sahifa/navbatlarim/navbatlarim.html" class="menu-item">
+      <i class="fas fa-calendar-check"></i>
+      <span>Mening Navbatlarim</span>
+    </a>
+    <a href="../bemor_uchun_sahifa/xizmatlar/xizmatlar_bulimi.html" class="menu-item">
+      <i class="fas fa-stethoscope"></i>
+      <span>Xizmatlar</span>
+    </a>
+    <a href="../bemor_uchun_sahifa/to'lov_tizimi/to'lov.html" class="menu-item">
+      <i class="fas fa-wallet"></i>
+      <span>To'lovlar</span>
+    </a>
+    <a href="../bemor_uchun_sahifa/xabarlar/xabarlar.html" class="menu-item">
+      <i class="fas fa-envelope"></i>
+      <span>Xabarlar</span>
+    </a>
+    <a href="../bemor_uchun_sahifa/sozlamalar/sozlamalar.html" class="menu-item">
+      <i class="fas fa-cog"></i>
+      <span>Sozlamalar</span>
+    </a>
+  </nav>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+  <!-- HEADER -->
+  <div class="content-header">
+    <div class="header-title">
+      <h4><i class="fas fa-user-md me-2"></i>Bemor Boshqaruvi</h4>
+      <p class="mb-0 text-muted" id="currentDateTime"></p>
+    </div>
+    <div class="user-panel">
+      <div class="user-info">
+        <div class="user-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="user-details">
+            <div class="user-name" id="userName">Bemor Foydalanuvchi</div>
+            <div class="user-role">Bemor</div>
+          </div>
+      </div>
+      <button class="btn btn-logout" onclick="chiqish()">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- STATISTIKA -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon bg-primary">
+        <i class="fas fa-calendar-check"></i>
+      </div>
+      <div class="stat-info">
+        <h3>2</h3>
+        <p>Mening Navbatlarim</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon bg-success">
+        <i class="fas fa-tags"></i>
+      </div>
+      <div class="stat-info">
+        <h3>1 ta</h3>
+        <p>Aktiv Skidka</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon bg-warning">
+        <i class="fas fa-wallet"></i>
+      </div>
+      <div class="stat-info">
+        <h3>120,000 so'm</h3>
+        <p>So'nggi To'lov</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon bg-info">
+        <i class="fas fa-notes-medical"></i>
+      </div>
+      <div class="stat-info">
+        <h3>3 ta</h3>
+        <p>Tibbiy Tarix</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEZKOR AMALLAR -->
+  <div class="content-section">
+    <div class="section-header">
+      <h5>Tezkor Amallar</h5>
+    </div>
+    <div class="row">
+      <div class="col-md-3 mb-3">
+        <button class="btn btn-outline-success w-100 h-100 p-3" onclick="navbatYozish()">
+          <i class="fas fa-calendar-plus fa-2x mb-2"></i><br>
+          Navbat Yozish
+        </button>
+      </div>
+      <div class="col-md-3 mb-3">
+        <button class="btn btn-outline-info w-100 h-100 p-3" onclick="xizmatlarniKorish()">
+          <i class="fas fa-stethoscope fa-2x mb-2"></i><br>
+          Xizmatlar
+        </button>
+      </div>
+      <div class="col-md-3 mb-3">
+        <button class="btn btn-outline-warning w-100 h-100 p-3" onclick="tolovQilish()">
+          <i class="fas fa-credit-card fa-2x mb-2"></i><br>
+          To'lov Qilish
+        </button>
+      </div>
+      <div class="col-md-3 mb-3">
+        <button class="btn btn-outline-danger w-100 h-100 p-3" onclick="boglanish()">
+          <i class="fas fa-phone-alt fa-2x mb-2"></i><br>
+          Bog'lanish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- XABARLAR VA ESKATMA -->
+  <div class="row mt-3">
+    <div class="col-md-6">
+      <div class="content-section">
+        <div class="section-header">
+          <h5><i class="fas fa-bell me-2"></i>Eslatmalar</h5>
+        </div>
+        <div class="list-group" id="reminderList">
+          <!-- Dinamik yuklanadi -->
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="content-section">
+        <div class="section-header">
+          <h5><i class="fas fa-bullhorn me-2"></i>Klinika Yangiliklari</h5>
+        </div>
+        <div class="list-group" id="clinicNews">
+          <!-- Dinamik yuklanadi -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Sana va vaqtni ko'rsatish
+function updateDateTime() {
+  const now = new Date();
+  const options = { 
+    weekday: 'long',
+    year: 'numeric', 
+    month: 'long', 
+    day: 'numeric',
+    hour: '2-digit', 
+    minute: '2-digit',
+    second: '2-digit'
+  };
+  const dateTimeStr = now.toLocaleDateString('uz-UZ', options);
+  document.getElementById("currentDateTime").textContent = dateTimeStr;
+}
+
+// Har 1 soniyada yangilash
+setInterval(updateDateTime, 1000);
+
+// Foydalanuvchi ma'lumotlari
+function loadUserInfo() {
+  const storedUser = localStorage.getItem('currentUser');
+  if (storedUser) {
+    const user = JSON.parse(storedUser);
+    document.getElementById("userName").textContent = user.name || "Bemor Foydalanuvchi";
+  }
+}
+
+// Bugungi navbatlarni yuklash
+function loadTodayAppointments() {
+  const appointments = [
+    {
+      id: 1,
+      time: "14:00 - 14:30",
+      doctor: "Dr. Saidov",
+      service: "Stomatologiya",
+      status: "Tasdiqlangan",
+      statusClass: "status-tayyor",
+      details: "Davolanish uchun navbat"
+    },
+    {
+      id: 2,
+      time: "16:00 - 16:30",
+      doctor: "Dr. Alimova",
+      service: "Terapiya",
+      status: "Kutilmoqda",
+      statusClass: "status-kutilmoqda",
+      details: "Konsultatsiya"
+    }
+  ];
+
+  const container = document.getElementById("todayAppointments");
+  if (!container) return;
+
+  container.innerHTML = appointments.map(appointment => `
+    <div class="navbat-item">
+      <div class="navbat-header">
+        <div class="navbat-time">${appointment.time}</div>
+        <span class="navbat-status ${appointment.statusClass}">${appointment.status}</span>
+      </div>
+      <h6>Shifokor: ${appointment.doctor}</h6>
+      <p class="mb-1"><small>Xizmat: ${appointment.service}</small></p>
+      <p class="mb-2"><small>Holat: Navbatda</small></p>
+      <div class="d-flex gap-2">
+        <button class="btn btn-outline-primary btn-sm" onclick="showAppointmentDetails(${appointment.id})">
+          <i class="fas fa-info-circle"></i> Batafsil
+        </button>
+        <button class="btn btn-outline-danger btn-sm" onclick="cancelAppointment(${appointment.id})">
+          <i class="fas fa-times"></i> Bekor Qilish
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Eslatmalarni yuklash
+function loadReminders() {
+  const reminders = [
+    "🕒 28-noyabr: UZI tekshiruvi – 10:00",
+    "💊 30-noyabr: Dori qabulini boshlash",
+    "📞 1-dekabr: Pediatr bilan telefon konsultatsiya",
+    "🏥 5-dekabr: Qon tekshiruvi"
+  ];
+
+  const list = document.getElementById("reminderList");
+  if (!list) return;
+
+  list.innerHTML = reminders.map(reminder => `
+    <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+      <span>${reminder}</span>
+      <button class="btn btn-sm btn-outline-secondary" onclick="markAsDone(this)">
+        <i class="fas fa-check"></i>
+      </button>
+    </div>
+  `).join('');
+}
+
+// Klinika yangiliklarini yuklash
+function loadClinicNews() {
+  const news = [
+    { 
+      title: "Yangi xizmat: Fizioterapiya muolajalari", 
+      date: "25.11.2023",
+      icon: "📢"
+    },
+    { 
+      title: "Dekabr skidkasi: 15% pediatriya", 
+      date: "01.12.2023",
+      icon: "🎁"
+    },
+    { 
+      title: "Yakshanba kuni klinika yopiq bo'ladi", 
+      date: "03.12.2023",
+      icon: "📅"
+    },
+    { 
+      title: "Yangi shifokor: Dr. Karimov kardiolog", 
+      date: "05.12.2023",
+      icon: "👨‍⚕️"
+    }
+  ];
+
+  const container = document.getElementById("clinicNews");
+  if (!container) return;
+
+  container.innerHTML = news.map(item => `
+    <div class="list-group-item list-group-item-action">
+      <div class="d-flex">
+        <div class="me-3 fs-5">${item.icon}</div>
+        <div>
+          <h6 class="mb-1">${item.title}</h6>
+          <small class="text-muted">${item.date}</small>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// TEZKOR AMALLAR FUNKSIYALARI
+
+function navbatYozish() {
+  if (confirm("Yangi navbat yozish sahifasiga o'tishni xohlaysizmi?")) {
+    window.location.href = "../bemor_uchun_sahifa/navbatlarim/navbatlarim.html";
+  }
+}
+
+function xizmatlarniKorish() {
+  alert("Xizmatlar ro'yxati ko'rsatilmoqda...");
+  // Xizmatlar sahifasiga o'tish
+  window.location.href = "../bemor_uchun_sahifa/xizmatlar/xizmatlar_bulimi.html";
+}
+
+function tolovQilish() {
+  alert("tulovlar ro'yxati ko'rsatilmoqda...");
+  // Tulovlar sahifasiga o'tish
+  window.location.href = "../bemor_uchun_sahifa/to'lov_tizimi/to'lov.html";
+}
+
+function boglanish() {
+  const raqam = "+998 94 360 09 28";
+  if (confirm(`Klinika bilan bog'lanish uchun ${raqam} raqamiga qo'ng'iroq qilishni xohlaysizmi?`)) {
+    window.location.href = `tel:${raqam.replace(/\s/g, '')}`;
+  }
+}
+
+// NAVBAT FUNKSIYALARI
+
+function showAppointmentDetails(appointmentId) {
+  const details = {
+    1: {
+      title: "Stomatologik ko'rik",
+      doctor: "Dr. Saidov",
+      room: "305-xona",
+      duration: "30 daqiqa",
+      notes: "Davolanish oldidan ovqat yemang"
+    },
+    2: {
+      title: "Terapevtik konsultatsiya",
+      doctor: "Dr. Alimova",
+      room: "210-xona",
+      duration: "30 daqiqa",
+      notes: "Oldingi analiz natijalarini olib keling"
+    }
+  };
+
+  const detail = details[appointmentId];
+  if (detail) {
+    alert(
+      `Navbat tafsilotlari:\n\n` +
+      `Xizmat: ${detail.title}\n` +
+      `Shifokor: ${detail.doctor}\n` +
+      `Xona: ${detail.room}\n` +
+      `Davomiylik: ${detail.duration}\n` +
+      `Eslatma: ${detail.notes}`
+    );
+  }
+}
+
+function cancelAppointment(appointmentId) {
+  if (confirm("Bu navbatni bekor qilishni istaysizmi?")) {
+    alert(`Navbat #${appointmentId} bekor qilindi.`);
+    // Bu yerda API orqali backendga so'rov yuboriladi
+    loadTodayAppointments(); // Yangilash
+  }
+}
+
+function markAsDone(button) {
+  const listItem = button.parentElement;
+  listItem.style.opacity = "0.6";
+  listItem.style.textDecoration = "line-through";
+  button.disabled = true;
+  button.innerHTML = '<i class="fas fa-check-double"></i>';
+  
+  setTimeout(() => {
+    listItem.remove();
+  }, 1500);
+}
+
+// Chiqish funksiyasi
+function chiqish() {
+  if (confirm('Tizimdan chiqishni xohlaysizmi?')) {
+    localStorage.clear();
+    window.location.href = '../index.html';
+  }
+}
+
+// BARCHASINI YUKLASH
+document.addEventListener("DOMContentLoaded", () => {
+  updateDateTime();
+  loadUserInfo();
+  loadTodayAppointments();
+  loadReminders();
+  loadClinicNews();
+  
+  // Sidebar menyuni faollashtirish
+  document.querySelectorAll('.sidebar-menu a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      document.querySelectorAll('.sidebar-menu a').forEach(item => {
+        item.classList.remove('active');
+      });
+      this.classList.add('active');
+    });
+  });
+});
+</script>
+</body>
+</html>

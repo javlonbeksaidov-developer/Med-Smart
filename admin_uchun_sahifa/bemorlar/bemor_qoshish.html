@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Med Smart - Yangi Bemor Qo'shish</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/uslub.css">
+    <link rel="stylesheet" href="../assets/css fayl/bemor_qoshish.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="../../rasmlar/logo.jpg" alt="Logo" class="logo">
+                <h5>Med Smart</h5>
+                <small>Yangi Bemor</small>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="../admin_dashboard.html" class="menu-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Boshqaruv Panel</span>
+                </a>
+                <a href="../bemorlar/bemorlar_royxati.html" class="menu-item active">
+                    <i class="fas fa-user-injured"></i>
+                    <span>Bemorlar Boshqaruvi</span>
+                </a>
+                <a href="#" class="menu-item active">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Yangi Bemor</span>
+                </a>
+                <a href="../shifokorlar/shifokorlar_royxati.html" class="menu-item">
+                    <i class="fas fa-user-md"></i>
+                    <span>Shifokorlar Boshqaruvi</span>
+                </a>
+                <a href="../navbatlar/navbatlar.html" class="menu-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Navbatlar Boshqaruvi</span>
+                </a>
+                <a href="../xizmatlar/xizmatlar_royxati.html" class="menu-item">
+                    <i class="fas fa-procedures"></i>
+                    <span>Xizmatlar va Narxlar</span>
+                </a>
+                <a href="../tizim_sozlamalari/tizim_sozlamalari.html" class="menu-item">
+                    <i class="fas fa-cogs"></i>
+                    <span>Tizim Sozlamalari</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- HEADER -->
+            <div class="content-header">
+                <div class="header-title">
+                    <h4><i class="fas fa-user-plus me-2"></i>Yangi Bemor Qo'shish</h4>
+                    <p class="mb-0 text-muted">Bemor ma'lumotlarini to'ldiring</p>
+                </div>
+                <div class="user-panel">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="user-details">
+                            <div class="user-name" id="userName">Foydalanuvchi</div>
+                            <div class="user-role" id="userRole">Rol</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-logout" onclick="chiqish()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- FORM CONTENT -->
+            <div class="form-card">
+                <div class="card-header">
+                    <h2 class="mb-0"><i class="fas fa-user-plus me-3"></i>Yangi Bemor Qo'shish</h2>
+                </div>
+                <div class="card-body">
+                    <!-- Rasm yuklash + preview -->
+                    <div class="text-center mb-5">
+                        <div id="imageContainer">
+                            <div class="avatar-placeholder" id="avatarPlaceholder">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <img id="preview" class="preview-img" alt="Bemor rasmi">
+                        </div>
+                        <div class="mt-4">
+                            <label class="btn btn-outline-primary btn-lg">
+                                <i class="fas fa-camera me-2"></i> Rasm tanlash
+                                <input type="file" id="rasm_input" accept="image/*" style="display:none" onchange="rasmYuklash(event)">
+                            </label>
+                            <p class="text-muted small mt-2">(.jpg, .png, maksimal 2MB)</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label required">F.I.Sh</label>
+                            <input type="text" id="fio" class="form-control form-control-lg" placeholder="Saidov Javlonbek Alijon o'g'li" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Telefon raqami</label>
+                            <input type="text" id="telefon" class="form-control form-control-lg" placeholder="998 (__) ___ __ __">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Tug'ilgan sana</label>
+                            <input type="date" id="tugilgan" class="form-control form-control-lg">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Jinsi</label>
+                            <select id="jins" class="form-select form-select-lg">
+                                <option value="Erkak">Erkak</option>
+                                <option value="Ayol">Ayol</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Pasport</label>
+                            <input type="text" id="pasport" class="form-control form-control-lg" placeholder="AA1234567">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Manzil</label>
+                            <textarea id="manzil" class="form-control" rows="2" placeholder="Samarqand shahar, Kattaqo'rg'on shahar..."></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Eslatma (allergiya, surunkali kasallik)</label>
+                            <textarea id="eslatma" class="form-control" rows="3" placeholder="Masalan: Penitsillinga allergiya, qandli diabet..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-5">
+                        <button onclick="bemorSaqlash()" class="btn btn-save text-white btn-lg">
+                            <i class="fas fa-save me-2"></i> Bemorni saqlash
+                        </button>
+                    </div>
+
+                    <div id="natija" class="mt-4 text-center fw-bold fs-5"></div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="../bemorlar/bemorlar_royxati.html" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i> Bemorlar ro'yxatiga qaytish
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbwVPQEFQI78Tr6XHggbaHHCkIYepmJR9y_DvXy6qTBHVcvNowDv0qsbX8kIr7MNdFKn/exec";
+
+// =======================
+// AUTH & USER
+// =======================
+document.addEventListener("DOMContentLoaded", () => {
+  checkAuthentication();
+  loadUserInfo();
+  telefonFormatlash();
+});
+
+function checkAuthentication() {
+  const user = localStorage.getItem("foydalanuvchi");
+}
+
+function loadUserInfo() {
+  const user = localStorage.getItem("foydalanuvchi");
+  const userName = localStorage.getItem("foydalanuvchiNomi") || user;
+  const el = document.getElementById("userName");
+  if (el) el.textContent = userName;
+}
+
+function chiqish() {
+  if (confirm("Tizimdan chiqishni xohlaysizmi?")) {
+    localStorage.clear();
+    location.href = "../../index.html";
+  }
+}
+
+// =======================
+// RASM PREVIEW (faqat UI)
+// =======================
+let tanlanganRasm = "../assets/images/avatar.jpg";
+
+function rasmYuklash(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  if (file.size > 2 * 1024 * 1024) {
+    alert("Rasm hajmi 2MB dan oshmasligi kerak!");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = ev => {
+    tanlanganRasm = ev.target.result;
+    preview.src = tanlanganRasm;
+    preview.style.display = "block";
+    avatarPlaceholder.style.display = "none";
+  };
+  reader.readAsDataURL(file);
+}
+
+// =======================
+// TELEFON FORMAT
+// =======================
+function telefonFormatlash() {
+  const telefonInput = document.getElementById("telefon");
+  if (!telefonInput) return;
+
+  telefonInput.addEventListener("input", e => {
+    let v = e.target.value.replace(/\D/g, "");
+    if (!v.startsWith("998")) v = "998" + v;
+
+    let f = "998 ";
+    if (v.length > 3) f += "(" + v.substring(3, 5);
+    if (v.length >= 5) f += ") " + v.substring(5, 8);
+    if (v.length >= 8) f += " " + v.substring(8, 10);
+    if (v.length >= 10) f += " " + v.substring(10, 12);
+
+    e.target.value = f;
+  });
+}
+
+// =======================
+// CREATE → GOOGLE SHEETS
+// =======================
+async function bemorSaqlash() {
+  const fioVal = fio.value.trim();
+  if (!fioVal) {
+    natija.innerHTML = "<span class='text-danger'>❌ F.I.Sh majburiy!</span>";
+    fio.focus();
+    return;
+  }
+
+  await fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      action: "create",
+      fio: fioVal,
+      telefon: telefon.value.trim(),
+      tugilgan: tugilgan.value,
+      jins: jins.value,
+      pasport: pasport.value.trim(),
+      manzil: manzil.value.trim(),
+      eslatma: eslatma.value.trim()
+    })
+  });
+
+  natija.innerHTML =
+    "<span class='text-success'>✅ Bemor muvaffaqiyatli qo‘shildi!</span>";
+
+  setTimeout(() => {
+    location.href = "bemorlar_royxati.html";
+  }, 1200);
+}
+</script>
+
+
+</body>
+</html>

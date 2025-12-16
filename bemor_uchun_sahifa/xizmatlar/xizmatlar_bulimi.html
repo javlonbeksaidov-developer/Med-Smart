@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Xizmatlar - Bemor Panel</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/bemor_dashboard.css">
+  <link rel="stylesheet" href="../xizmatlar/xizmatlar_bulimi.css">
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <img src="../../rasmlar/logo.jpg" alt="Logo" class="logo">
+      <h5>Med Smart</h5>
+      <small>Bemor Panel</small>
+    </div>
+    <nav class="sidebar-menu">
+      <a href="../bemor_dashboard.html" class="menu-item">
+        <i class="fas fa-tachometer-alt"></i><span>Asosiy Panel</span>
+      </a>
+      <a href="../navbatlarim/navbatlarim.html" class="menu-item">
+        <i class="fas fa-calendar-check"></i><span>Mening Navbatlarim</span>
+      </a>
+      <a href="xizmatlar.html" class="menu-item active">
+        <i class="fas fa-stethoscope"></i><span>Xizmatlar</span>
+      </a>
+      <a href="../to'lov_tizimi/to'lov.html" class="menu-item">
+        <i class="fas fa-wallet"></i><span>To‘lovlar</span>
+      </a>
+      <a href="../xabarlar/xabarlar.html" class="menu-item">
+        <i class="fas fa-envelope"></i><span>Xabarlar</span>
+      </a>
+      <a href="../sozlamalar/sozlamalar.html" class="menu-item">
+        <i class="fas fa-cog"></i><span>Sozlamalar</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <!-- HEADER -->
+    <div class="content-header">
+      <div class="header-title">
+        <h4><i class="fas fa-stethoscope me-2"></i>Xizmatlar</h4>
+        <p class="mb-0 text-muted" id="currentDateTime"></p>
+      </div>
+      <div class="user-panel">
+        <div class="user-info">
+          <div class="user-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="user-details">
+            <div class="user-name" id="userName">Bemor Foydalanuvchi</div>
+            <div class="user-role">Bemor</div>
+          </div>
+        </div>
+        <button class="btn btn-logout" onclick="chiqish()">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- XIZMATLAR LIST -->
+    <div class="content-section">
+      <div class="section-header">
+        <h5>Klinika Xizmatlari</h5>
+      </div>
+      <div class="row" id="xizmatlarList">
+        <!-- JS orqali xizmatlar kartalari yuklanadi -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    const defaultXizmatlar = [
+  { id: 1, nomi: "Umumiy shifokor qabuli", narx: 100000, mutaxassis: "Terapevt", davomiylik: "30 daqiqa", seanslar: "1 seans", status: "faol" },
+  { id: 2, nomi: "Pediatr konsultatsiyasi", narx: 120000, mutaxassis: "Pediatr", davomiylik: "30 daqiqa", seanslar: "1 seans", status: "faol" },
+  { id: 3, nomi: "Ginekolog konsultatsiyasi", narx: 150000, mutaxassis: "Ginekolog", davomiylik: "40 daqiqa", seanslar: "1 seans", status: "faol" },
+  { id: 4, nomi: "Kardiolog konsultatsiyasi", narx: 180000, mutaxassis: "Kardiolog", davomiylik: "30 daqiqa", seanslar: "1 seans", status: "faol" },
+  { id: 5, nomi: "Nevrolog konsultatsiyasi", narx: 160000, mutaxassis: "Nevrolog", davomiylik: "30 daqiqa", seanslar: "1 seans", status: "faol" },
+  { id: 6, nomi: "Stomatolog tekshiruvi", narx: 120000, mutaxassis: "Stomatolog", davomiylik: "20-30 daqiqa", seanslar: "1 seans", status: "faol" },
+  { id: 7, nomi: "Oftalmolog tekshiruvi", narx: 140000, mutaxassis: "Oftalmolog", davomiylik: "25 daqiqa", seanslar: "1 seans", status: "faol" },
+  { id: 8, nomi: "Dermatolog konsultatsiyasi", narx: 130000, mutaxassis: "Dermatolog", davomiylik: "30 daqiqa", seanslar: "1 seans", status: "faol" },
+  { id: 9, nomi: "USM tekshiruvi (qorin bo‘shlig‘i)", narx: 250000, mutaxassis: "USM mutaxassisi", davomiylik: "20-30 daqiqa", seanslar: "1 seans", status: "faol" },
+  { id: 10, nomi: "EKG tekshiruvi", narx: 150000, mutaxassis: "Kardiolog", davomiylik: "15-20 daqiqa", seanslar: "1 seans", status: "faol" },
+  { id: 11, nomi: "Qon tahlillari (umumiy)", narx: 80000, mutaxassis: "Laboratoriya mutaxassisi", davomiylik: "15 daqiqa", seanslar: "1 seans", status: "faol" },
+  { id: 12, nomi: "Siydik tahlili", narx: 60000, mutaxassis: "Laboratoriya mutaxassisi", davomiylik: "10 daqiqa", seanslar: "1 seans", status: "faol" },
+  { id: 13, nomi: "Vaksinatsiya (bolalar)", narx: 100000, mutaxassis: "Pediatr", davomiylik: "15 daqiqa", seanslar: "1 seans", status: "faol" },
+  { id: 14, nomi: "Psixolog konsultatsiyasi", narx: 130000, mutaxassis: "Psixolog", davomiylik: "40 daqiqa", seanslar: "1 seans", status: "faol" },
+  { id: 15, nomi: "Fizioterapiya muolajasi", narx: 200000, mutaxassis: "Fizioterapevt", davomiylik: "30-40 daqiqa", seanslar: "5-10 seans", status: "faol" }
+
+];
+
+function loadXizmatlar() {
+  const adminXizmatlar = JSON.parse(localStorage.getItem("adminXizmatlar")) || [];
+  const allXizmatlar = [...defaultXizmatlar, ...adminXizmatlar]; // birlashtirish
+
+  const container = document.getElementById("xizmatlarList");
+  container.innerHTML = "";
+
+  allXizmatlar.forEach(x => {
+    container.innerHTML += `
+      <div class="col-md-4 mb-3">
+        <div class="card p-3 shadow-sm h-100">
+          <h6>${x.nomi}</h6>
+          <p class="text-muted">Mutaxassis: ${x.mutaxassis}</p>
+          <p class="text-muted">Narx: ${x.narx} so‘m</p>
+          <p class="text-muted">Davomiylik: ${x.davomiylik}</p>
+          <p class="text-muted">Seanslar: ${x.seanslar}</p>
+          <span class="badge bg-success">${x.status}</span>
+          <!-- ❌ Tahrirlash va o‘chirish tugmalari yo‘q -->
+        </div>
+      </div>
+    `;
+  });
+}
+
+document.addEventListener("DOMContentLoaded", loadXizmatlar);
+
+
+  const container = document.getElementById("xizmatlarList");
+  container.innerHTML = "";
+  xizmatlar.forEach(x => {
+    container.innerHTML += `
+      <div class="col-md-4 mb-3">
+        <div class="card p-3 shadow-sm h-100">
+          <div class="stat-icon ${x.color} mb-2">
+            <i class="${x.icon}"></i>
+          </div>
+          <h6>${x.nom}</h6>
+          <p class="text-muted">${x.desc}</p>
+          <button class="btn btn-outline-success btn-sm mt-auto">
+            <i class="fas fa-calendar-plus"></i> Navbat yozish
+          </button>
+        </div>
+      </div>
+    `;
+  });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadTolovlar();
+  document.getElementById("currentDateTime").textContent = new Date().toLocaleString();
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadXizmatlar(); // xizmatlar ro‘yxatini yuklash
+  });
+
+  // Chiqish funksiyasi
+        function chiqish() {
+            if (confirm('Tizimdan chiqishni xohlaysizmi?')) {
+                localStorage.clear();
+                window.location.href = '../../index.html';
+            }
+        }
+
+  </script>
+
+</body>
+</html>

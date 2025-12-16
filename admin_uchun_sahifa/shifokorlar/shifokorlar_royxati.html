@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Med Smart - Shifokorlar Ro'yxati</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/uslub.css">
+   <link rel="stylesheet" href="../assets/css fayl/shifokorlar_royhati.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="../../rasmlar/logo.jpg" alt="Logo" class="logo">
+                <h5>Med Smart</h5>
+                <small>Shifokorlar Boshqaruvi</small>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="../admin_dashboard.html" class="menu-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Boshqaruv Panel</span>
+                </a>
+                <a href="../bemorlar/bemorlar_royxati.html" class="menu-item">
+                    <i class="fas fa-user-injured"></i>
+                    <span>Bemorlar Boshqaruvi</span>
+                </a>
+                <a href="#" class="menu-item active">
+                    <i class="fas fa-user-md"></i>
+                    <span>Shifokorlar Boshqaruvi</span>
+                </a>
+                <a href="../navbatlar/navbatlar.html" class="menu-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Navbatlar Boshqaruvi</span>
+                </a>
+                <a href="../xizmatlar/xizmatlar_royxati.html" class="menu-item">
+                    <i class="fas fa-procedures"></i>
+                    <span>Xizmatlar va Narxlar</span>
+                </a>
+                <a href="../tizim_sozlamalari/tizim_sozlamalari.html" class="menu-item">
+                    <i class="fas fa-cogs"></i>
+                    <span>Tizim Sozlamalari</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- HEADER -->
+            <div class="content-header">
+                <div class="header-title">
+                    <h4><i class="fas fa-user-md me-2"></i>Shifokorlar Ro'yxati</h4>
+                    <p class="mb-0 text-muted">Klinikamizning barcha shifokorlari</p>
+                </div>
+                <div class="user-panel">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="user-details">
+                            <div class="user-name" id="userName">Foydalanuvchi</div>
+                            <div class="user-role" id="userRole">Rol</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-logout" onclick="chiqish()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STATISTIKA -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalShifokor">0</div>
+                    <div class="stat-label">Jami Shifokorlar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeShifokor">0</div>
+                    <div class="stat-label">Faol Shifokorlar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="terapevtShifokor">0</div>
+                    <div class="stat-label">Terapevtlar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="mutaxassisShifokor">0</div>
+                    <div class="stat-label">Mutaxassislar</div>
+                </div>
+            </div>
+
+            <!-- QIDIRUV VA FILTR -->
+            <div class="search-filter-card">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-primary text-white">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input type="text" class="form-control" id="searchInput" placeholder="Shifokor ismi bo'yicha qidirish..." onkeyup="filterShifokorlar()">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select" id="specialtyFilter" onchange="filterShifokorlar()">
+                            <option value="all">Barcha mutaxassisliklar</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#addModal">
+                            <i class="fas fa-plus me-2"></i> Yangi
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SHIFOKORLAR GRID -->
+            <div class="row g-4" id="shifokorlar_list">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL - Yangi shifokor qo'shish -->
+    <div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="addModalLabel">
+                        <i class="fas fa-user-plus me-2"></i>Yangi Shifokor Qo'shish
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <!-- Rasm yuklash + preview -->
+                    <div class="text-center mb-4">
+                        <div id="imageContainer">
+                            <div class="doctor-avatar" id="avatarPlaceholder">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <img id="previewDoctor" class="doctor-img" alt="Shifokor rasmi" style="display: none;">
+                        </div>
+                        <div class="mt-3">
+                            <label class="btn btn-outline-primary">
+                                <i class="fas fa-camera me-2"></i> Rasm Tanlash
+                                <input type="file" id="shifokorRasmInput" accept="image/*" style="display:none" onchange="shifokorRasmYuklash(event)">
+                            </label>
+                            <p class="text-muted small mt-2">(.jpg, .png - maksimal 2MB)</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold required">F.I.Sh</label>
+                            <input type="text" id="fio" class="form-control" placeholder="Saidov Javlonbek Alijon o'g'li" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Mutaxassisligi</label>
+                            <input type="text" id="mutaxassislik" class="form-control" placeholder="Terapevt, Kardiolog...">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Telefon raqami</label>
+                            <input type="text" id="tel" class="form-control" placeholder="998 99 123 45 67">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Ish vaqti</label>
+                            <input type="text" id="ishVaqti" class="form-control" placeholder="Dush-Juma 09:00-23:00">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Tajriba</label>
+                            <input type="text" id="tajriba" class="form-control" placeholder="Masalan: 10 yil">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Mutaxassislik sohasi</label>
+                            <input type="text" id="soha" class="form-control" placeholder="Masalan: Ichki kasalliklar">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Qo'shimcha ma'lumot</label>
+                            <textarea id="qoshimcha" class="form-control" rows="3" placeholder="Sertifikatlar, malakalar..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Bekor qilish
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="shifokorSaqlash()">
+                        <i class="fas fa-save me-2"></i>Saqlash
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL - Batafsil ma'lumot -->
+    <div class="modal fade" id="batafsilModal" tabindex="-1" aria-labelledby="batafsilModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="batafsilModalLabel">
+                        <i class="fas fa-user-md me-2"></i>Shifokor Tafsilotlari
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row">
+                        <div class="col-md-4 text-center mb-4">
+                            <div id="modalImageContainer">
+                                <div class="doctor-avatar" id="modalAvatarPlaceholder">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <img id="modalRasm" class="doctor-img" alt="Shifokor rasmi" style="display: none;">
+                            </div>
+                            <h4 class="fw-bold mt-3" id="modalFio"></h4>
+                            <div class="badge-specialty mt-2" id="modalMutaxassislik"></div>
+                        </div>
+                        <div class="col-md-8">
+                            <h5 class="fw-bold mb-3">Shifokor Ma'lumotlari:</h5>
+                            <div class="row mb-3">
+                                <div class="col-md-6 mb-2">
+                                    <h6 class="fw-bold"><i class="fas fa-clock me-2"></i> Ish vaqti:</h6>
+                                    <p id="modalIshVaqti" class="mb-0"></p>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <h6 class="fw-bold"><i class="fas fa-phone me-2"></i> Telefon:</h6>
+                                    <p id="modalTelefon" class="mb-0"></p>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <h6 class="fw-bold"><i class="fas fa-graduation-cap me-2"></i> Tajriba:</h6>
+                                    <p id="modalTajriba" class="mb-0"></p>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <h6 class="fw-bold"><i class="fas fa-stethoscope me-2"></i> Mutaxassislik:</h6>
+                                    <p id="modalSoha" class="mb-0"></p>
+                                </div>
+                            </div>
+                            
+                            <h6 class="fw-bold"><i class="fas fa-info-circle me-2"></i> Qo'shimcha ma'lumot:</h6>
+                            <p id="modalQoshimcha" class="mb-0"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Yopish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL - Tahrirlash -->
+    <div class="modal fade" id="tahrirlashModal" tabindex="-1" aria-labelledby="tahrirlashModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="tahrirlashModalLabel">
+                        <i class="fas fa-edit me-2"></i>Shifokorni Tahrirlash
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <!-- Rasm yuklash + preview -->
+                    <div class="text-center mb-4">
+                        <div id="editImageContainer">
+                            <div class="doctor-avatar" id="editAvatarPlaceholder">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <img id="editPreviewDoctor" class="doctor-img" alt="Shifokor rasmi" style="display: none;">
+                        </div>
+                        <div class="mt-3">
+                            <label class="btn btn-outline-primary">
+                                <i class="fas fa-camera me-2"></i> Rasmni Almashtirish
+                                <input type="file" id="editShifokorRasmInput" accept="image/*" style="display:none" onchange="editShifokorRasmYuklash(event)">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold required">F.I.Sh</label>
+                            <input type="text" id="editFio" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Mutaxassisligi</label>
+                            <input type="text" id="editMutaxassislik" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Telefon raqami</label>
+                            <input type="text" id="editTel" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Ish vaqti</label>
+                            <input type="text" id="editIshVaqti" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Tajriba</label>
+                            <input type="text" id="editTajriba" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Mutaxassislik sohasi</label>
+                            <input type="text" id="editSoha" class="form-control">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Qo'shimcha ma'lumot</label>
+                            <textarea id="editQoshimcha" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Bekor qilish
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="saqlashTahrirlash()">
+                        <i class="fas fa-save me-2"></i>Saqlash
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Default shifokorlar ma'lumotlari
+        const defaultShifokorlar = [
+    // Terapevtlar – 3 nafar
+    { id: 1, fio: "Dr. Alijon Valiyev", mutaxassislik: "Terapevt", tel: "+99890 111 11 11", ishVaqti: "Dushanba-Juma 09:00-18:00", tajriba: "15 yil", soha: "Umumiy kasalliklar", qoshimcha: "EKG diagnostikasi mutaxassisi", status: "faol", rasm: null, maosh: "8 000 000 so'm" },
+    { id: 2, fio: "Dr. Dilshod Karimov", mutaxassislik: "Terapevt", tel: "+99891 222 22 22", ishVaqti: "Dushanba-Juma 09:00-17:00", tajriba: "10 yil", soha: "Ichki kasalliklar", qoshimcha: "Yuqori malakali terapevt", status: "faol", rasm: null, maosh: "7 500 000 so'm" },
+    { id: 3, fio: "Dr. Saida Islomova", mutaxassislik: "Terapevt", tel: "+99893 333 33 33", ishVaqti: "Dushanba-Juma 08:00-16:00", tajriba: "12 yil", soha: "Umumiy kasalliklar", qoshimcha: "Ayollarda ko‘p uchraydigan kasalliklar bo‘yicha tajribali", status: "faol", rasm: null, maosh: "8 200 000 so'm" },
+
+    // Pediatrlar – 2 nafar
+    { id: 4, fio: "Dr. Dilnoza Karimova", mutaxassislik: "Pediatr", tel: "+99891 444 44 44", ishVaqti: "Dushanba-Shanba 09:00-17:00", tajriba: "10 yil", soha: "Bolalar salomatligi", qoshimcha: "Immunizatsiya va rivojlanish monitoringi bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "7 500 000 so'm" },
+    { id: 5, fio: "Dr. Jamshid Raxmonov", mutaxassislik: "Pediatr", tel: "+99890 555 55 55", ishVaqti: "Dushanba-Juma 09:00-18:00", tajriba: "8 yil", soha: "Bolalar kasalliklari", qoshimcha: "Bolalar gastroenterologiyasi bo‘yicha tajribali", status: "faol", rasm: null, maosh: "7 200 000 so'm" },
+
+    // Ginekologlar – 2 nafar
+    { id: 6, fio: "Dr. Malika Xolmirzayeva", mutaxassislik: "Ginekolog", tel: "+99893 666 66 66", ishVaqti: "Dushanba-Juma 08:00-16:00", tajriba: "12 yil", soha: "Ayollar salomatligi va reproduktiv tizim", qoshimcha: "Ultratovush diagnostikasi bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "9 000 000 so'm" },
+    { id: 7, fio: "Dr. Dilafruz Hamidova", mutaxassislik: "Ginekolog", tel: "+99894 777 77 77", ishVaqti: "Dushanba-Juma 09:00-17:00", tajriba: "9 yil", soha: "Ayollar salomatligi", qoshimcha: "Homiladorlik monitoringi bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "8 800 000 so'm" },
+
+    // Urolog – 1 nafar
+    { id: 8, fio: "Dr. Jamshid Qodirov", mutaxassislik: "Urolog", tel: "+99894 888 88 88", ishVaqti: "Dushanba-Juma 10:00-18:00", tajriba: "14 yil", soha: "Siydik yo‘llari va erkaklar salomatligi", qoshimcha: "Endoskopik jarrohlik bo‘yicha tajribali", status: "faol", rasm: null, maosh: "9 500 000 so'm" },
+
+    // Kardiologlar – 2 nafar
+    { id: 9, fio: "Dr. Nodira Rasulova", mutaxassislik: "Kardiolog", tel: "+99895 999 99 99", ishVaqti: "Dushanba-Juma 09:00-17:00", tajriba: "11 yil", soha: "Yurak-qon tomir tizimi", qoshimcha: "EKG va EKO diagnostikasi mutaxassisi", status: "faol", rasm: null, maosh: "10 000 000 so'm" },
+    { id: 10, fio: "Dr. Rustam Abdullayev", mutaxassislik: "Kardiolog", tel: "+99890 101 01 01", ishVaqti: "Dushanba-Juma 09:00-18:00", tajriba: "13 yil", soha: "Yurak kasalliklari", qoshimcha: "Insult va yurak yetishmovchiligi bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "10 200 000 so'm" },
+
+    // Nevrologlar – 2 nafar
+    { id: 11, fio: "Dr. Shavkat Usmonov", mutaxassislik: "Nevrolog", tel: "+99890 202 02 02", ishVaqti: "Dushanba-Juma 09:00-18:00", tajriba: "12 yil", soha: "Asab tizimi kasalliklari", qoshimcha: "Epilepsiya va insult reabilitatsiyasi bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "9 000 000 so'm" },
+    { id: 12, fio: "Dr. Dilnoza Yusupova", mutaxassislik: "Nevrolog", tel: "+99891 303 03 03", ishVaqti: "Dushanba-Juma 09:00-17:00", tajriba: "10 yil", soha: "Asab tizimi", qoshimcha: "Bolalar nevrologiyasi bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "8 800 000 so'm" },
+
+    // LOR – 1 nafar
+    { id: 13, fio: "Dr. Shahnoza Rahimova", mutaxassislik: "LOR", tel: "+99891 404 04 04", ishVaqti: "Dushanba-Juma 09:00-17:00", tajriba: "9 yil", soha: "Quloq, burun va tomoq kasalliklari", qoshimcha: "Endoskopik sinus jarrohlik bo‘yicha tajribali", status: "faol", rasm: null, maosh: "8 500 000 so'm" },
+
+    // Oftalmologlar – 2 nafar
+{id: 14,fio: "Dr. Azizbek Tursunov",mutaxassislik: "Oftalmolog", tel: "+99893 505 05 05", ishVaqti: "Dushanba-Juma 09:00-18:00", tajriba: "15 yil", soha: "Ko‘z kasalliklari", qoshimcha: "Laser ko‘rish tuzatish bo‘yicha mutaxassis",status: "faol", rasm: null,maosh: "11 000 000 so'm"},
+{id: 15,fio: "Dr. Dilafruz Qodirova",mutaxassislik: "Oftalmolog",tel: "+99890 606 06 06",ishVaqti: "Dushanba-Juma 09:00-17:00",tajriba: "10 yil",soha: "Ko‘z kasalliklari",qoshimcha: "Bolalar oftalmologiyasi bo‘yicha mutaxassis",status: "faol",rasm: null, maosh: "9 500 000 so'm"},
+
+// Endokrinolog – 1 nafar
+{ id: 16, fio: "Dr. Saida Karimova", mutaxassislik: "Endokrinolog", tel: "+99894 707 07 07", ishVaqti: "Dushanba-Juma 09:00-17:00", tajriba: "10 yil", soha: "Gormonlar va ichki bezlar", qoshimcha: "Qandli diabet bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "9 000 000 so'm" },
+
+// Dermatologlar – 2 nafar
+{ id: 17, fio: "Dr. Bekzod Ismoilov", mutaxassislik: "Dermatolog", tel: "+99895 808 08 08", ishVaqti: "Dushanba-Juma 09:00-18:00", tajriba: "8 yil", soha: "Teri kasalliklari", qoshimcha: "Allergik dermatit va kosmetologiya bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "8 000 000 so'm" },
+{ id: 18, fio: "Dr. Dilafruz Hamroyeva", mutaxassislik: "Dermatolog", tel: "+99893 909 09 09", ishVaqti: "Dushanba-Juma 09:00-17:00", tajriba: "9 yil", soha: "Teri va kosmetologiya", qoshimcha: "Ayollarda kosmetik muolajalar bo‘yicha tajribali", status: "faol", rasm: null, maosh: "8 500 000 so'm" },
+
+// Gastroenterolog – 1 nafar
+{ id: 19, fio: "Dr. Jamoliddin Sodiqov", mutaxassislik: "Gastroenterolog", tel: "+99890 010 10 10", ishVaqti: "Dushanba-Juma 09:00-17:00", tajriba: "11 yil", soha: "Oshqozon-ichak tizimi", qoshimcha: "Endoskopiya bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "9 000 000 so'm" },
+
+// Ortoped va Travmatologlar – 2 nafar
+{ id: 20, fio: "Dr. Umidjon Toshmatov", mutaxassislik: "Ortoped", tel: "+99891 111 00 11", ishVaqti: "Dushanba-Juma 09:00-18:00", tajriba: "12 yil", soha: "Suyak va bo‘g‘im kasalliklari", qoshimcha: "Sport jarohatlari bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "9 500 000 so'm" },
+{ id: 21, fio: "Dr. Dilshod Shodmonov", mutaxassislik: "Travmatolog", tel: "+99892 222 00 22", ishVaqti: "Dushanba-Juma 09:00-18:00", tajriba: "13 yil", soha: "Jarohatlar va operatsiyalar", qoshimcha: "Travma jarrohligi bo‘yicha tajribali", status: "faol", rasm: null, maosh: "10 000 000 so'm" },
+
+// Psixolog/Psixiatrlar – 2 nafar
+{ id: 22, fio: "Dr. Dilafruz Hamidova", mutaxassislik: "Psixolog", tel: "+99890 333 00 33", ishVaqti: "Dushanba-Juma 09:00-17:00", tajriba: "7 yil", soha: "Ruhiy salomatlik", qoshimcha: "Oilaviy psixologiya va stress boshqaruvi bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "7 000 000 so'm" },
+{ id: 23, fio: "Dr. Sardor Mamatov", mutaxassislik: "Psixiatr", tel: "+99891 444 00 44", ishVaqti: "Dushanba-Juma 09:00-18:00", tajriba: "12 yil", soha: "Ruhiy kasalliklar", qoshimcha: "Depressiya va shizofreniya bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "9 000 000 so'm" },
+
+// Radiologlar – 2 nafar
+{ id: 24, fio: "Dr. Shaxzoda Usmonova", mutaxassislik: "Radiolog", tel: "+99893 555 00 55", ishVaqti: "Dushanba-Juma 09:00-18:00", tajriba: "10 yil", soha: "Rentgen, MRT, UTT diagnostikasi", qoshimcha: "MRT va KT bo‘yicha tajribali", status: "faol", rasm: null, maosh: "9 500 000 so'm" },
+{ id: 25, fio: "Dr. Umidjon Karimov", mutaxassislik: "Radiolog", tel: "+99894 666 00 66", ishVaqti: "Dushanba-Juma 09:00-18:00", tajriba: "11 yil", soha: "Diagnostika", qoshimcha: "Ultratovush va rentgen bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "9 200 000 so'm" },
+
+// Stomatologlar – 3 nafar
+{ id: 26, fio: "Dr. Shaxzoda Usmonova", mutaxassislik: "Stomatolog", tel: "+99895 777 00 77", ishVaqti: "Dushanba-Juma 09:00-18:00", tajriba: "9 yil", soha: "Tish va og‘iz bo‘shlig‘i", qoshimcha: "Ortodontiya va implantatsiya bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "8 500 000 so'm" },
+{ id: 27, fio: "Dr. Dilnoza Qodirova", mutaxassislik: "Stomatolog", tel: "+99896 888 00 88", ishVaqti: "Dushanba-Juma 09:00-18:00", tajriba: "10 yil", soha: "Tish kasalliklari", qoshimcha: "Bolalar stomatologiyasi bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "8 800 000 so'm" },
+{ id: 28, fio: "Dr. Jamshid Islomov", mutaxassislik: "Stomatolog", tel: "+99897 999 00 99", ishVaqti: "Dushanba-Juma 09:00-18:00", tajriba: "12 yil", soha: "Og‘iz bo‘shlig‘i jarrohligi", qoshimcha: "Implantatsiya va protezlash bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "9 000 000 so'm" },
+
+// Onkolog – 1 nafar
+{id: 29,fio: "Dr. Umida Karimova", mutaxassislik: "Onkolog", tel: "+99890 111 22 44", ishVaqti: "Dushanba-Juma 09:00-17:00", tajriba: "13 yil", soha: "O‘sma kasalliklari", qoshimcha: "Kimyoterapiya bo‘yicha mutaxassis", status: "faol", rasm: null, maosh: "10 500 000 so'm"},
+
+// Allergolog-immunolog – 1 nafar
+{id: 30,fio: "Dr. Shavkat Raximov",mutaxassislik: "Allergolog-immunolog",tel: "+99891 222 33 44",ishVaqti: "Dushanba-Juma 09:00-17:00",tajriba: "9 yil",soha: "Allergiya va immun tizim kasalliklari",qoshimcha: "Bolalarda allergiya tashxisi bo‘yicha mutaxassis",status: "faol",rasm: null,maosh: "8 800 000 so'm"},
+
+// Reabilitolog – 1 nafar
+{id: 31,fio: "Dr. Dilnoza Shodmonova",mutaxassislik: "Reabilitolog",tel: "+99892 333 44 55",ishVaqti: "Dushanba-Juma 09:00-18:00",tajriba: "11 yil",soha: "Jarrohlikdan keyingi tiklanish va fizioterapiya",qoshimcha: "Sport jarohatlaridan keyingi reabilitatsiya bo‘yicha mutaxassis",status: "faol",rasm: null,maosh: "9 000 000 so'm"
+},
+
+// Qo‘shimcha – Dietolog
+{id: 32,fio: "Dr. Saida Yusupova",mutaxassislik: "Dietolog",tel: "+99893 444 55 66",ishVaqti: "Dushanba-Juma 09:00-17:00",tajriba: "8 yil",soha: "Ovqatlanish tartibi va sog‘lom turmush",qoshimcha: "Semirish va ozish dasturlari bo‘yicha mutaxassis",status: "faol",rasm: null,maosh: "8 500 000 so'm"},
+
+// Qo‘shimcha – Fizioterapevt
+{id: 33,fio: "Dr. Jamshid Tursunov",mutaxassislik: "Fizioterapevt",tel: "+99894 555 66 77",ishVaqti: "Dushanba-Juma 09:00-18:00",tajriba: "10 yil",soha: "Fizioterapiya va tiklanish mashqlari",qoshimcha: "Elektr terapiya va massaj bo‘yicha mutaxassis",status: "faol",rasm: null,maosh: "9 200 000 so'm"}
+];
+
+        let tanlanganShifokorRasm = null;
+        let currentEditIndex = -1;
+        let editTanlanganRasm = null;
+
+        // Autentifikatsiya tekshirish
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthentication();
+            loadUserInfo();
+            initializeData();
+            render();
+        });
+
+        function checkAuthentication() {
+            const user = localStorage.getItem('foydalanuvchi');
+            
+        }
+
+        function loadUserInfo() {
+            const user = localStorage.getItem('foydalanuvchi');
+            const userName = localStorage.getItem('foydalanuvchiNomi') || user;
+            
+            const userElement = document.getElementById('userName');
+            if (userElement) {
+                userElement.textContent = userName;
+            }
+        }
+
+        function chiqish() {
+            if (confirm('Tizimdan chiqishni xohlaysizmi?')) {
+                localStorage.clear();
+                window.location.href = '../../index.html';
+            }
+        }
+
+        // Ma'lumotlarni ishga tushirish
+        function initializeData() {
+            if (!localStorage.getItem('shifokorlar') || JSON.parse(localStorage.getItem('shifokorlar')).length === 0) {
+                localStorage.setItem('shifokorlar', JSON.stringify(defaultShifokorlar));
+            }
+        }
+
+        // Statistika yangilash
+        function updateStatistics(shifokorlar) {
+            const totalShifokor = shifokorlar.length;
+            const activeShifokor = shifokorlar.filter(s => s.status === 'faol').length;
+            const terapevtShifokor = shifokorlar.filter(s => s.mutaxassislik === 'Terapevt').length;
+            const mutaxassisShifokor = shifokorlar.filter(s => s.mutaxassislik && s.mutaxassislik !== 'Terapevt').length;
+
+            document.getElementById('totalShifokor').textContent = totalShifokor;
+            document.getElementById('activeShifokor').textContent = activeShifokor;
+            document.getElementById('terapevtShifokor').textContent = terapevtShifokor;
+            document.getElementById('mutaxassisShifokor').textContent = mutaxassisShifokor;
+
+            // Mutaxassislik filterni to'ldirish
+            populateSpecialtyFilter(shifokorlar);
+        }
+
+        function populateSpecialtyFilter(shifokorlar) {
+            const specialties = [...new Set(shifokorlar.map(s => s.mutaxassislik).filter(Boolean))];
+            const select = document.getElementById('specialtyFilter');
+            
+            select.innerHTML = '<option value="all">Barcha mutaxassisliklar</option>';
+            specialties.forEach(specialty => {
+                const option = document.createElement('option');
+                option.value = specialty;
+                option.textContent = specialty;
+                select.appendChild(option);
+            });
+        }
+
+        // Shifokorlarni ko'rsatish
+        function render() {
+            const shifokorlar = JSON.parse(localStorage.getItem('shifokorlar') || '[]');
+            
+            // Statistika yangilash
+            updateStatistics(shifokorlar);
+            
+            // Filtrlash
+            filterShifokorlar();
+        }
+
+        function filterShifokorlar() {
+            const shifokorlar = JSON.parse(localStorage.getItem('shifokorlar') || '[]');
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            const specialtyFilter = document.getElementById('specialtyFilter').value;
+
+            let filteredShifokorlar = shifokorlar.filter(shifokor => {
+                // Qidiruv filtri
+                if (searchQuery && !shifokor.fio.toLowerCase().includes(searchQuery)) {
+                    return false;
+                }
+                
+                // Mutaxassislik filtri
+                if (specialtyFilter !== 'all' && shifokor.mutaxassislik !== specialtyFilter) {
+                    return false;
+                }
+                
+                return true;
+            });
+
+            displayShifokorlar(filteredShifokorlar);
+        }
+
+        function displayShifokorlar(shifokorlar) {
+            let html = '';
+
+            if (shifokorlar.length === 0) {
+                html = `
+                <div class="col-12">
+                    <div class="doctor-card text-center py-5">
+                        <div class="doctor-avatar">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3 class="text-muted mt-3">Shifokor topilmadi</h3>
+                        <p class="text-muted">Qidiruv shartlariga mos shifokor topilmadi</p>
+                        <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#addModal">
+                            <i class="fas fa-plus me-2"></i> Birinchi Shifokorni Qo'shing
+                        </button>
+                    </div>
+                </div>`;
+            } else {
+                shifokorlar.forEach((s, index) => {
+                    html += `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="doctor-card">
+                            ${s.rasm ? 
+                                `<img src="${s.rasm}" class="doctor-img" alt="${s.fio}">` :
+                                `<div class="doctor-avatar">
+                                    <i class="fas fa-user-md"></i>
+                                </div>`
+                            }
+                            
+                            <div class="text-center mb-3">
+                                <h5 class="fw-bold mb-1">${s.fio}</h5>
+                                <div class="badge-specialty">${s.mutaxassislik || 'Mutaxassislik'}</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <p class="mb-2"><i class="fas fa-phone text-primary me-2"></i>${s.tel || '-'}</p>
+                                <p class="mb-2"><i class="fas fa-clock text-primary me-2"></i>${s.ishVaqti || 'Belgilanmagan'}</p>
+                                <p class="mb-0"><i class="fas fa-graduation-cap text-primary me-2"></i>${s.tajriba || 'Ma\'lumot yo\'q'}</p>
+                            </div>
+                            
+                            <div class="btn-group w-100">
+                                <button onclick="batafsil(${s.id})" class="btn btn-info">
+                                    <i class="fas fa-info-circle"></i>
+                                </button>
+                                <button onclick="tahrirlash(${s.id})" class="btn btn-warning">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button onclick="shifokorOchir(${s.id})" class="btn btn-danger">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+            }
+            
+            document.getElementById('shifokorlar_list').innerHTML = html;
+        }
+
+        // Rasm yuklash funksiyalari
+        function shifokorRasmYuklash(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            if (file.size > 2 * 1024 * 1024) {
+                alert("Rasm hajmi 2MB dan katta bo'lmasligi kerak!");
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                tanlanganShifokorRasm = ev.target.result;
+                document.getElementById('previewDoctor').src = tanlanganShifokorRasm;
+                document.getElementById('previewDoctor').style.display = 'block';
+                document.getElementById('avatarPlaceholder').style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function editShifokorRasmYuklash(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            if (file.size > 2 * 1024 * 1024) {
+                alert("Rasm hajmi 2MB dan katta bo'lmasligi kerak!");
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                editTanlanganRasm = ev.target.result;
+                document.getElementById('editPreviewDoctor').src = editTanlanganRasm;
+                document.getElementById('editPreviewDoctor').style.display = 'block';
+                document.getElementById('editAvatarPlaceholder').style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Batafsil ma'lumot
+        function batafsil(shifokorId) {
+            const shifokorlar = JSON.parse(localStorage.getItem('shifokorlar') || '[]');
+            const shifokor = shifokorlar.find(s => s.id === shifokorId);
+            
+            if (!shifokor) return;
+
+            // Modal rasmini sozlash
+            if (shifokor.rasm) {
+                document.getElementById('modalRasm').src = shifokor.rasm;
+                document.getElementById('modalRasm').style.display = 'block';
+                document.getElementById('modalAvatarPlaceholder').style.display = 'none';
+            } else {
+                document.getElementById('modalRasm').style.display = 'none';
+                document.getElementById('modalAvatarPlaceholder').style.display = 'flex';
+            }
+
+            document.getElementById('modalFio').textContent = shifokor.fio;
+            document.getElementById('modalMutaxassislik').textContent = shifokor.mutaxassislik || "Ma'lumot yo'q";
+            document.getElementById('modalIshVaqti').textContent = shifokor.ishVaqti || "Ma'lumot yo'q";
+            document.getElementById('modalTelefon').textContent = shifokor.tel || "Ma'lumot yo'q";
+            document.getElementById('modalTajriba').textContent = shifokor.tajriba || "Ma'lumot yo'q";
+            document.getElementById('modalSoha').textContent = shifokor.soha || "Ma'lumot yo'q";
+            document.getElementById('modalQoshimcha').textContent = shifokor.qoshimcha || "Qo'shimcha ma'lumot yo'q";
+
+            const modal = new bootstrap.Modal(document.getElementById('batafsilModal'));
+            modal.show();
+        }
+
+        // Tahrirlash
+        function tahrirlash(shifokorId) {
+            const shifokorlar = JSON.parse(localStorage.getItem('shifokorlar') || '[]');
+            const shifokorIndex = shifokorlar.findIndex(s => s.id === shifokorId);
+            
+            if (shifokorIndex === -1) return;
+            
+            currentEditIndex = shifokorIndex;
+            const shifokor = shifokorlar[shifokorIndex];
+
+            // Edit modal rasmini sozlash
+            if (shifokor.rasm) {
+                document.getElementById('editPreviewDoctor').src = shifokor.rasm;
+                document.getElementById('editPreviewDoctor').style.display = 'block';
+                document.getElementById('editAvatarPlaceholder').style.display = 'none';
+            } else {
+                document.getElementById('editPreviewDoctor').style.display = 'none';
+                document.getElementById('editAvatarPlaceholder').style.display = 'flex';
+            }
+
+            document.getElementById('editFio').value = shifokor.fio;
+            document.getElementById('editMutaxassislik').value = shifokor.mutaxassislik || '';
+            document.getElementById('editTel').value = shifokor.tel || '';
+            document.getElementById('editIshVaqti').value = shifokor.ishVaqti || '';
+            document.getElementById('editTajriba').value = shifokor.tajriba || '';
+            document.getElementById('editSoha').value = shifokor.soha || '';
+            document.getElementById('editQoshimcha').value = shifokor.qoshimcha || '';
+
+            const modal = new bootstrap.Modal(document.getElementById('tahrirlashModal'));
+            modal.show();
+        }
+
+        // Tahrirlashni saqlash
+        function saqlashTahrirlash() {
+            if (currentEditIndex === -1) return;
+            
+            const shifokorlar = JSON.parse(localStorage.getItem('shifokorlar') || '[]');
+            const fio = document.getElementById('editFio').value.trim();
+            
+            if (!fio) {
+                alert('Iltimos, shifokorning F.I.Sh ini kiriting!');
+                return;
+            }
+            
+            shifokorlar[currentEditIndex] = {
+                ...shifokorlar[currentEditIndex],
+                fio: fio,
+                mutaxassislik: document.getElementById('editMutaxassislik').value.trim(),
+                tel: document.getElementById('editTel').value.trim(),
+                ishVaqti: document.getElementById('editIshVaqti').value.trim(),
+                tajriba: document.getElementById('editTajriba').value.trim(),
+                soha: document.getElementById('editSoha').value.trim(),
+                qoshimcha: document.getElementById('editQoshimcha').value.trim(),
+                rasm: editTanlanganRasm || shifokorlar[currentEditIndex].rasm
+            };
+
+            localStorage.setItem('shifokorlar', JSON.stringify(shifokorlar));
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('tahrirlashModal'));
+            modal.hide();
+            
+            render();
+        }
+
+        // Yangi shifokor saqlash
+        function shifokorSaqlash() {
+            const fio = document.getElementById('fio').value.trim();
+            if (!fio) {
+                alert('Iltimos, shifokorning F.I.Sh ini kiriting!');
+                return;
+            }
+
+            const shifokorlar = JSON.parse(localStorage.getItem('shifokorlar') || '[]');
+            const newId = shifokorlar.length > 0 ? Math.max(...shifokorlar.map(s => s.id)) + 1 : 1;
+            
+            shifokorlar.push({
+                id: newId,
+                fio: fio,
+                mutaxassislik: document.getElementById('mutaxassislik').value.trim(),
+                tel: document.getElementById('tel').value.trim(),
+                ishVaqti: document.getElementById('ishVaqti').value.trim(),
+                tajriba: document.getElementById('tajriba').value.trim(),
+                soha: document.getElementById('soha').value.trim(),
+                qoshimcha: document.getElementById('qoshimcha').value.trim(),
+                rasm: tanlanganShifokorRasm,
+                status: 'faol'
+            });
+
+            localStorage.setItem('shifokorlar', JSON.stringify(shifokorlar));
+
+            // Modalni yopish va tozalash
+            const addModal = bootstrap.Modal.getInstance(document.getElementById('addModal'));
+            addModal.hide();
+            
+            // Formani tozalash
+            document.getElementById('fio').value = '';
+            document.getElementById('mutaxassislik').value = '';
+            document.getElementById('tel').value = '';
+            document.getElementById('ishVaqti').value = '';
+            document.getElementById('tajriba').value = '';
+            document.getElementById('soha').value = '';
+            document.getElementById('qoshimcha').value = '';
+            
+            // Rasm preview ni qaytarish
+            document.getElementById('previewDoctor').style.display = 'none';
+            document.getElementById('avatarPlaceholder').style.display = 'flex';
+            tanlanganShifokorRasm = null;
+
+            render();
+        }
+
+        // Shifokorni o'chirish
+        function shifokorOchir(shifokorId) {
+            if (confirm('Bu shifokorni ro\'yxatdan o\'chirishni xohlaysizmi?')) {
+                let shifokorlar = JSON.parse(localStorage.getItem('shifokorlar') || '[]');
+                shifokorlar = shifokorlar.filter(s => s.id !== shifokorId);
+                localStorage.setItem('shifokorlar', JSON.stringify(shifokorlar));
+                render();
+            }
+        }
+        // Chiqish
+function chiqish() {
+    if (confirm('Tizimdan chiqishni xohlaysizmi?')) {
+        localStorage.clear();
+        window.location.href = '../../index.html';
+    }
+}
+    </script>
+</body>
+</html>

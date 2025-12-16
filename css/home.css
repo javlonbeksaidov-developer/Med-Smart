@@ -1,0 +1,1608 @@
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0066cc;
+  color: white;
+  padding: 10px 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+
+/* Chap logo */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Logo container */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Logo asosiy stil */
+.logo {
+  width: 50px; /* Biraz kattalashtirildi */
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  position: relative;
+  z-index: 1;
+}
+
+/* Logo aylanish animatsiyasi */
+@keyframes rotateLogo {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(90deg); }
+  50% { transform: rotate(180deg); }
+  75% { transform: rotate(270deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes rotateLogoReverse {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-90deg); }
+  50% { transform: rotate(-180deg); }
+  75% { transform: rotate(-270deg); }
+  100% { transform: rotate(-360deg); }
+}
+
+/* Logo hover effektlari */
+.logo:hover {
+  animation: rotateLogo 1s linear infinite;
+  transform: scale(1.1);
+  box-shadow: 
+    0 0 20px rgba(255, 255, 255, 0.5),
+    0 0 40px rgba(0, 102, 204, 0.3),
+    0 0 60px rgba(0, 204, 102, 0.2);
+  border: 2px solid transparent;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(45deg, #00cc66, #0066cc) border-box;
+}
+
+/* Logo container hover */
+.logo-container:hover .logo {
+  animation: rotateLogo 2s linear infinite;
+}
+
+/* Brand text efekti */
+.brand {
+  font-size: 22px;
+  font-weight: bold;
+  background: linear-gradient(45deg, white, #e6f2ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: all 0.4s ease;
+  position: relative;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Brand hover */
+.logo-container:hover .brand {
+  background: linear-gradient(45deg, #00cc66, #0066cc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: translateX(5px);
+  text-shadow: 0 4px 8px rgba(0, 102, 204, 0.4);
+}
+
+/* Logo ichidagi gradient ring */
+.logo::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(45deg, #00cc66, #0066cc, #00cc66);
+  border-radius: 50%;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.logo:hover::before {
+  opacity: 1;
+  animation: rotateLogoReverse 3s linear infinite;
+}
+
+/* Pulsing efekti */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.logo {
+  animation: pulse 4s ease-in-out infinite;
+}
+
+/* Klik qilinganda efekti */
+.logo:active {
+  animation: rotateLogo 0.5s linear;
+  transform: scale(0.95);
+}
+
+/* Glow efekti */
+.logo-container:hover::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 102, 204, 0.4) 0%, transparent 70%);
+  z-index: -1;
+  animation: glowPulse 2s infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+/* Responsive logo */
+@media (max-width: 768px) {
+  .logo {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .brand {
+    font-size: 18px;
+  }
+}
+
+/* 3D effekt */
+.logo {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.logo:hover {
+  transform: rotateY(180deg) scale(1.1);
+  transition: transform 1s ease;
+}
+
+/* Neon effekt variant */
+.logo.neon {
+  border: 2px solid transparent;
+  box-shadow: 
+    0 0 10px #fff,
+    0 0 20px #00cc66,
+    0 0 30px #0066cc;
+}
+
+.logo.neon:hover {
+  animation: neonPulse 1.5s infinite alternate;
+}
+
+@keyframes neonPulse {
+  from {
+    box-shadow: 
+      0 0 10px #fff,
+      0 0 20px #00cc66,
+      0 0 30px #0066cc;
+  }
+  to {
+    box-shadow: 
+      0 0 15px #fff,
+      0 0 25px #00cc66,
+      0 0 35px #0066cc,
+      0 0 45px #0066cc;
+  }
+}
+
+/* Markaziy menyu */
+.header-center {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  padding: 0;
+  margin: 0;
+}
+
+.menu li {
+  position: relative;
+}
+
+.menu li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 10px 0;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Asosiy hover efekti */
+.menu li a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00cc66, #0066cc);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.menu li a:hover {
+  color: #00cc66;
+  transform: translateY(-2px);
+}
+
+.menu li a:hover::after {
+  width: 100%;
+}
+
+/* Aktiv sahifa */
+.menu li a.active {
+  color: #00cc66;
+}
+
+.menu li a.active::after {
+  width: 100%;
+  background: #00cc66;
+}
+
+/* Hoverda fon efekti */
+.menu li:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+}
+
+.buttons .btn {
+  background: white;
+  color: #0066cc;
+  border: none;
+  padding: 10px 20px;
+  margin-left: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 102, 204, 0.1);
+}
+
+/* Yorug'lik efekti - mishka oldida */
+.buttons .btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.4), 
+    transparent);
+  transition: left 0.7s ease;
+}
+
+.buttons .btn:hover::before {
+  left: 100%;
+}
+
+/* Admin tugmasi uchun */
+.buttons .btn:nth-child(1) {
+  border: 2px solid #0066cc;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+}
+
+.buttons .btn:nth-child(1):hover {
+  background: linear-gradient(135deg, #0066cc 0%, #0099ff 100%);
+  color: white;
+  box-shadow: 0 5px 20px rgba(0, 102, 204, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Foydalanuvchi tugmasi uchun */
+.buttons .btn:nth-child(2) {
+  border: 2px solid #00cc66;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fff4 100%);
+  color: #00cc66;
+}
+
+.buttons .btn:nth-child(2):hover {
+  background: linear-gradient(135deg, #00cc66 0%, #00ff88 100%);
+  color: white;
+  box-shadow: 0 5px 20px rgba(0, 204, 102, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Tugmalarga bosilganda efekti */
+.buttons .btn:active {
+  transform: translateY(0);
+  transition: transform 0.1s ease;
+}
+
+/* Tugmalar orasidagi masofa */
+.buttons {
+  display: flex;
+  gap: 15px;
+  padding: 10px;
+}
+
+/* Animatsiyani sekinlashtirish */
+.buttons .btn {
+  animation: pulse-glow 4s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 2px 10px rgba(0, 102, 204, 0.1);
+  }
+  50% {
+    box-shadow: 0 2px 15px rgba(0, 102, 204, 0.2);
+  }
+}
+.buttons .btn {
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.buttons .btn:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+.buttons .btn {
+  position: relative;
+  z-index: 1;
+}
+
+.buttons .btn::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #0066cc, #00cc66, #0066cc);
+  border-radius: 10px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.buttons .btn:hover::after {
+  opacity: 1;
+}
+
+
+/* O‘ng profil qismi */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-right: 40px;
+}
+
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;          /* aylana shakl */
+  border: 2px solid #ffffff;   /* oq ramka */
+  margin-left: 10px;           /* chapdan 10px */
+  object-fit: cover;           /* rasmni to‘liq sig‘dirish */
+}
+
+.fullname {
+  font-weight: bold;
+  color: #fff;
+}
+
+
+/* From Uiverse.io by vinodjangid07 */ 
+.Btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition-duration: .3s;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.199);
+  background-color: rgb(163, 142, 255);
+}
+
+/* plus sign */
+.sign {
+  width: 100%;
+  transition-duration: .3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sign svg {
+  width: 17px;
+}
+
+.sign svg path {
+  fill: white;
+}
+/* text */
+.text {
+  position: absolute;
+  right: 0%;
+  width: 0%;
+  opacity: 0;
+  color: white;
+  font-size: 1.2em;
+  font-weight: 600;
+  transition-duration: .3s;
+}
+/* hover effect on button width */
+.Btn:hover {
+  width: 125px;
+  border-radius: 40px;
+  transition-duration: .3s;
+}
+
+.Btn:hover .sign {
+  width: 30%;
+  transition-duration: .3s;
+  padding-left: 20px;
+}
+/* hover effect button's text */
+.Btn:hover .text {
+  opacity: 1;
+  width: 70%;
+  transition-duration: .3s;
+  padding-right: 10px;
+}
+/* button click effect*/
+.Btn:active {
+  transform: translate(2px ,2px);
+}
+
+
+
+
+
+.main-content {
+  padding: 40px 20px;
+}
+
+/* Hero with video */
+.hero {
+  position: relative;
+  height: 70vh;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 60px;
+}
+.hero-video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  background: rgba(0,0,0,0.4);
+  color: #fff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.hero-overlay h1 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+.hero-overlay p {
+  font-size: 1.2em;
+  margin-bottom: 20px;
+}
+.btn-primary {
+  padding: 12px 24px;
+  background: #2e8eff;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.btn-primary:hover {
+  background: #fff;
+  color: #2e8eff;
+}
+
+/* Containers */
+.container {
+  margin-bottom: 60px;
+}
+
+/* Promo banner */
+.promo-banner {
+  padding: 40px;
+  background: linear-gradient(135deg,#2e8eff,#3f1fc0);
+  color: #fff;
+  text-align: center;
+  border-radius: 12px;
+  margin-bottom: 60px;
+}
+
+
+.card .icon {
+  font-size: 28px;
+  color: #2e8eff;
+  background: rgba(46,142,255,0.1);
+  border-radius: 8px;
+  padding: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+.card:hover .icon {
+  color: #3f1fc0;
+  background: rgba(63,31,192,0.15);
+  transform: scale(1.2);
+}
+
+.services {
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.services h2 {
+  font-size: 2em;
+  margin-bottom: 30px;
+  color: #3f1fc0;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* har qatorda 4 ta */
+  gap: 20px;
+}
+
+.card {
+  background: #f5f7ff;
+  padding: 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #333;
+  transition: 0.3s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Sen bergan kod integratsiya qilingan */
+.card .icon {
+  font-size: 28px;
+  color: #2e8eff;
+  background: rgba(46,142,255,0.1);
+  border-radius: 8px;
+  padding: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+.card:hover .icon {
+  color: #3f1fc0;
+  background: rgba(63,31,192,0.15);
+  transform: scale(1.2);
+}
+
+.card:hover {
+  background: #2e8eff;
+  color: #fff;
+  transform: translateY(-5px);
+}
+
+/* Responsiv */
+@media (max-width: 1024px) {
+  .service-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .service-grid { grid-template-columns: 1fr; }
+}
+
+.more-btn {
+  text-align: center;
+  margin-top: 30px;
+}
+.more-btn button {
+  padding: 12px 24px;
+  background: #2e8eff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.more-btn button:hover {
+  background: #3f1fc0;
+}
+
+
+
+/* Modal umumiy */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+}
+.modal-content {
+  background: #fff;
+  margin: 5% auto;
+  padding: 30px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 1200px;
+  position: relative;
+  animation: fadeIn 0.5s ease;
+}
+.close {
+  position: absolute;
+  right: 20px; top: 15px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #3f1fc0;
+  transition: 0.3s;
+}
+.close:hover { color: #2e8eff; }
+
+/* Kartochka */
+.modal-grid .card {
+  background: linear-gradient(135deg, #f5f7ff, #e0e7ff);
+  border-radius: 10px;
+  padding: 12px;              /* oldingi 20px → 12px */
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;                   /* oldingi 10px → 6px */
+}
+.modal-grid .card span {
+  font-size: 0.85em;          /* matn kichikroq */
+  font-weight: 500;
+}
+.modal-grid .card:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(63,31,192,0.2);
+  background: linear-gradient(135deg, #dbeafe, #c7d2fe);
+}
+
+/* Icon */
+.modal-grid .icon {
+  font-size: 22px;            /* oldingi 28px → 22px */
+  color: #2e8eff;
+  background: rgba(46,142,255,0.08);
+  border-radius: 8px;
+  padding: 8px;               /* oldingi 12px → 8px */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+.modal-grid .card:hover .icon {
+  color: #3f1fc0;
+  background: rgba(63,31,192,0.12);
+  transform: scale(1.15);
+}
+
+/* Grid */
+.modal-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* har qatorda 6 ta */
+  gap: 14px;                 /* oldingi 20px → 14px */
+  margin-top: 16px;
+}
+
+
+/* Animatsiya */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Responsiv */
+@media (max-width: 1024px) {
+  .modal-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 768px) {
+  .modal-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 480px) {
+  .modal-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+
+.doctors {
+  margin: 60px 0;
+  text-align: center;
+}
+.doctors h2 {
+  font-size: 2em;
+  margin-bottom: 30px;
+  color: #3f1fc0;
+}
+.doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* har qatorda 4 ta */
+  gap: 24px;
+}
+.doctor-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  padding: 20px;
+  transition: 0.3s;
+}
+.doctor-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+
+  /* Gradient ramka */
+  border: 3px solid transparent;
+  background-image: linear-gradient(#fff, #fff),
+                    linear-gradient(135deg, #2e8eff, #3f1fc0);
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.doctor-card h3 {
+  margin: 10px 0 5px;
+  color: #2e8eff;
+}
+.doctor-card p {
+  font-size: 0.95em;
+  color: #555;
+  margin-bottom: 5px;
+}
+.doctor-card span {
+  font-size: 0.85em;
+  color: #777;
+}
+.doctor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(63,31,192,0.25);
+}
+
+.stats-banner {
+  padding: 40px;
+  background: rgba(63,31,192,0.15); /* shaffof fon */
+  color: #fff;
+  text-align: center;
+  border-radius: 12px;
+  margin-bottom: 60px;
+  backdrop-filter: blur(6px);       /* premium effekt */
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid #2e8eff;       /* aylana ramka */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.1); /* ichki shaffof fon */
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  transition: 0.3s;
+}
+
+.circle h2 {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #fff;
+}
+
+.stat-card p {
+  font-size: 1.1em;
+  color: #e6e6e6;
+}
+
+/* Hover effekt */
+.circle:hover {
+  transform: scale(1.1);
+  border-color: #3f1fc0;
+  box-shadow: 0 10px 24px rgba(63,31,192,0.3);
+}
+
+
+.promo-banner {
+  padding: 40px;
+  background: linear-gradient(135deg,#2e8eff,#3f1fc0);
+  color: #fff;
+  text-align: center;
+  border-radius: 12px;
+  margin-bottom: 40px;
+}
+
+.slider {
+  width: 100%;
+  max-width: 890px;
+  height: 500px;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+.slides {
+  display: flex;
+  width: 100%;          /* endi 300% emas */
+  height: 100%;
+  animation: slide 12s infinite;
+}
+
+.slides img {
+  width: 100%;          /* har bir rasm slayder kengligini egallaydi */
+  height: 100%;
+  object-fit: contain;  /* rasm to‘liq ko‘rinadi */
+  flex-shrink: 0;
+}
+
+/* Slayder animatsiyasi */
+@keyframes slide {
+  0%   { transform: translateX(0); }
+  33%  { transform: translateX(-100%); }
+  66%  { transform: translateX(-200%); }
+  100% { transform: translateX(0); }
+}
+
+
+
+
+
+
+
+.footer {
+  background-color: #3f1fc0;
+  color: #fff;
+  padding: 60px 20px 20px; /* yuqoridan 60px, yonlardan 20px, pastdan 20px */
+}
+
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-box {
+  flex: 1;
+}
+
+/* Ish vaqti blok */
+.work-time h3 {
+  font-size: 1.4em;          /* sarlavha kattaroq */
+  font-weight: 600;
+  color: #2e8eff;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.work-days {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.work-days li {
+  font-size: 1em;            /* matn kattaroq */
+  margin-bottom: 6px;
+  padding: 6px 10px;
+  background: rgba(46,142,255,0.08); /* fon effekti */
+  border-left: 4px solid #2e8eff;    /* chapda chiziq */
+  border-radius: 6px;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Hover effekti */
+.work-days li:hover {
+  background: rgba(46,142,255,0.18);
+  transform: translateX(4px);
+}
+
+/* Icon qo‘shish uchun pseudo-element */
+.work-days li::before {
+  content: "⏰";              /* soat ikonka */
+  color: #2e8eff;
+  font-size: 1.1em;
+}
+
+
+/* Address block */
+.address h3 {
+  margin-bottom: 10px;
+  font-size: 1.2em;
+  color: #2e8eff;
+}
+
+.address-line {
+  margin: 6px 0 12px;
+  font-size: 0.95em;
+  color: #e6e6e6;
+}
+
+/* Map wrapper (aspect-ratio for responsiveness) */
+.map-wrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0f172a; /* dark slate base while loading */
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  outline: none;
+}
+
+.map-wrap:focus-within {
+  box-shadow: 0 0 0 3px rgba(46,142,255,0.65);
+}
+
+/* 16:10 aspect for wider view; adjust if needed */
+.map-wrap::before {
+  content: "";
+  display: block;
+  padding-top: 32.5%; /* 10/16 * 100 → 62.5% */
+}
+
+.map-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: saturate(1.05) contrast(1.02);
+  background: #0f172a;
+}
+
+/* Overlay elements (pin + CTA) */
+.map-overlay {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none; /* overlay non-interactive */
+}
+
+.pin {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.pin-dot {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: #2e8eff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.85);
+}
+
+.pin-pulse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 0 rgba(46,142,255,0.5);
+  animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(46,142,255,0.55); }
+  70% { box-shadow: 0 0 0 10px rgba(46,142,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(46,142,255,0); }
+}
+
+.map-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  background: rgba(17, 24, 39, 0.7);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+}
+
+.map-cta .cta-sub {
+  font-size: 12px;
+  color: #cde2ff;
+}
+
+/* Fallback link */
+.map-fallback {
+  display: inline-block;
+  margin-top: 10px;
+  color: #2e8eff;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(46,142,255,0.5);
+}
+
+.map-fallback:hover {
+  color: #9cc7ff;
+  border-bottom-color: rgba(46,142,255,0.8);
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .map-overlay {
+    left: 10px;
+    bottom: 10px;
+    gap: 8px;
+  }
+  .map-cta {
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+  .pin-dot { box-shadow: 0 0 0 1px rgba(255,255,255,0.85); }
+}
+
+/* 1-qism:  */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding: 20px;
+  background: #2756c3;
+  color: #fff;
+}
+
+.footer-part {
+  flex: 1;
+  text-align: center;
+}
+
+.footer-part.contact {
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.footer-part.contact h3 {
+  color: #80b1ea;                    /* asosiy ko‘k rang */
+  margin-bottom: 12px;
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+.footer-part.contact p {
+  margin: 6px 0;
+  font-size: 0.95em;
+  color: #222;                       /* matnni biroz to‘qroq */
+}
+
+.footer-part.contact a {
+  color: #937ee6;                    /* binafsha rang link */
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.footer-part.contact a:hover {
+  color: #bb6a6a;                    /* hoverda ko‘k rang */
+  text-decoration: underline;
+}
+
+/* 2-qism: Monitor */
+.monitor .screen {
+  width: 200px;
+  height: 120px;
+  background: #111;
+  border: 4px solid #2e8eff;
+  border-radius: 8px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: flicker 2s infinite;
+}
+
+.screen-text {
+  font-size: 1.4em;
+  font-weight: bold;
+  color: #2e8eff;
+  text-shadow: 0 0 8px #2e8eff;
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.3;
+  }
+}
+
+/* 3-qism: Ijtimoiy tarmoqlar */
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.social-btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.social-btn.telegram { background: #0088cc; }
+.social-btn.youtube { background: #ff0000; }
+.social-btn.instagram { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+.social-btn.facebook { background: #1877f2; }
+
+.social-btn:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+
+
+
+
+.footer-top {
+  margin-bottom: 40px; /* yuqori va pastki kontayner orasida 40px bo‘sh joy */
+}
+
+.footer-bottom {
+  margin-top: 40px; /* pastki kontayner yuqoridan 40px masofa */
+}
+
+
+.monitor .screen {
+  width: 220px;
+  height: 120px;
+  background: #111;
+  border: 4px solid #2e8eff;
+  border-radius: 8px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(46,142,255,0.6);
+}
+
+.screen-text {
+  font-size: 1.4em;
+  font-weight: bold;
+  color: #2e8eff;
+  text-shadow: 0 0 8px #2e8eff;
+  position: relative;
+  animation: moveText 6s linear infinite;
+}
+
+/* Yozuv harakatlanishi */
+@keyframes moveText {
+  0%   { right: -100%; }
+  50%  { right: 0; }
+  100% { right: 100%; }
+}
+
+
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* butun ekran balandligi */
+  margin: 0;
+}
+
+main {
+  flex: 1; /* asosiy kontent bo‘sh joyni egallaydi */
+
+  /* Ko‘p rangli gradient */
+  background: linear-gradient(-45deg,
+    #2e8eff,   /* ko‘k */
+    #3f1fc0,   /* binafsha */
+    #ff6ec7,   /* pushti */
+    #00c9a7,   /* yashil */
+    #ffb347,   /* to‘q sariq */
+    #ff416c,   /* qizil-pushti */
+    #6a11cb,   /* chuqur binafsha */
+    #2575fc    /* moviy */
+  );
+  background-size: 400% 400%;
+
+  /* Animatsiya */
+  animation: gradientBG 10s ease infinite;
+}
+
+/* Gradient animatsiya */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.footer {
+  background-color: #3f1fc0;
+  color: #fff;
+  padding: 60px 20px 20px;
+  margin-top: auto; /* pastga tushiradi */
+}
+
+html {
+  scroll-behavior: smooth; /* bosilganda yumshoq pastga tushadi */
+}
+
+.hero {
+  position: relative;
+  height: 70vh;              /* video balandligi */
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 60px;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* video ekranni to‘liq qoplaydi */
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;                 /* video ustida ko‘rinadi */
+  background: rgba(0,0,0,0.4); /* qora shaffof fon */
+  color: #fff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-overlay h1 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.hero-overlay p {
+  font-size: 1.2em;
+  margin-bottom: 20px;
+}
+
+.btn-primary {
+  padding: 12px 24px;
+  background: #2e8eff;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #fff;
+  color: #2e8eff;
+}
+
+.hero-logo {
+  width: 150px;          /* logotip o‘lchami */
+  height: auto;
+  margin-bottom: 15px;   /* yozuvdan ajratish */
+  border-radius: 50%;    /* agar aylana ko‘rinishda bo‘lsa */
+  border: 2px solid #fff;/* oq ramka (ixtiyoriy) */
+}
+
+
+.hero-logo {
+    transition: transform 0.5s ease;
+    width: 150px; /* boshlang'ich kenglik */
+}
+
+.hero-logo:hover {
+    transform: scale(1.5) rotate(360deg); /* kattalashtirish va aylantirish */
+}
+
+
+/* === FULL CSS WITH RESPONSIVE INTEGRATION === */
+/* ORIGINAL STYLES UNCHANGED — ONLY RESPONSIVE OVERRIDES ADDED AT BOTTOM */
+
+/* --- HEADER, LOGO, MENU, BUTTONS (AS PROVIDED) --- */
+.header{position:fixed;top:0;left:0;width:100%;z-index:1000;display:flex;justify-content:space-between;align-items:center;background:#0066cc;color:#fff;padding:10px 20px;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.header-left{display:flex;align-items:center;gap:10px}
+.logo-container{display:flex;align-items:center;gap:10px;cursor:pointer;transition:.3s;position:relative}
+.logo{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid #fff;transition:.5s cubic-bezier(.68,-.55,.265,1.55);position:relative;z-index:1;animation:pulse 4s ease-in-out infinite;transform-style:preserve-3d;perspective:1000px}
+.brand{font-size:22px;font-weight:700;background:linear-gradient(45deg,#fff,#e6f2ff);-webkit-background-clip:text;color:transparent;text-shadow:0 2px 4px rgba(0,0,0,.3)}
+.header-center{display:flex;align-items:center}
+.menu{list-style:none;display:flex;gap:30px;margin:0;padding:0}
+.menu li a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;position:relative}
+.buttons{display:flex;gap:15px}
+.header-right{display:flex;align-items:center;gap:15px;margin-right:40px}
+
+/* --- HERO --- */
+.hero{position:relative;height:70vh;overflow:hidden;border-radius:12px;margin-bottom:60px}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:relative;z-index:2;background:rgba(0,0,0,.4);color:#fff;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero-overlay h1{font-size:2.5em}
+.hero-overlay p{font-size:1.2em}
+
+/* --- SERVICES --- */
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+/* --- DOCTORS --- */
+.doctor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+
+/* --- SLIDER --- */
+.slider{width:100%;max-width:890px;height:500px;margin:20px auto;overflow:hidden;border-radius:12px;position:relative}
+.slides{display:flex;height:100%;animation:slide 12s infinite}
+.slides img{width:100%;height:100%;object-fit:contain;flex-shrink:0}
+
+/* --- FOOTER --- */
+.footer-top,.footer-bottom{display:flex;justify-content:space-between;gap:30px}
+
+/* ================================================= */
+/* ================================================= */
+/* ================= RESPONSIVE ==================== */
+/* ================================================= */
+
+/* 📱 MOBILE SMALL (≤480px) */
+@media (max-width:480px){
+  .doctor-grid{grid-template-columns:1fr}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+  .slider{max-width:95%;height:240px}
+}
+
+/* 📱 MOBILE (481px – 767px) */
+@media (min-width:481px) and (max-width:767px){
+  .doctor-grid{grid-template-columns:repeat(2,1fr)}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+  .slider{max-width:95%;height:260px}
+}
+
+/* 📱 TABLET (768px – 991px) */
+@media (min-width:768px) and (max-width:991px){
+  .doctor-grid{grid-template-columns:repeat(3,1fr)}
+  .service-grid{grid-template-columns:repeat(3,1fr)}
+  .slider{max-width:90%;height:380px}
+}
+
+/* 💻 SMALL DESKTOP (992px – 1199px) */
+@media (min-width:992px) and (max-width:1199px){
+  .doctor-grid{grid-template-columns:repeat(4,1fr)}
+  .service-grid{grid-template-columns:repeat(4,1fr)}
+  .slider{max-width:1000px;height:460px}
+}
+
+/* 🖥️ LARGE DESKTOP (≥1200px) */
+@media (min-width:1200px){
+  .doctor-grid{grid-template-columns:repeat(6,1fr)}
+  .service-grid{grid-template-columns:repeat(4,1fr)}
+  .slider{max-width:1100px;height:520px}
+}
+
+/* === END === */
+
+
+/* === FULL CSS WITH RESPONSIVE INTEGRATION === */
+/* ORIGINAL STYLES UNCHANGED — ONLY RESPONSIVE OVERRIDES ADDED AT BOTTOM */
+
+/* --- HEADER, LOGO, MENU, BUTTONS (AS PROVIDED) --- */
+.header{position:fixed;top:0;left:0;width:100%;z-index:1000;display:flex;justify-content:space-between;align-items:center;background:#0066cc;color:#fff;padding:10px 20px;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.header-left{display:flex;align-items:center;gap:10px}
+.logo-container{display:flex;align-items:center;gap:10px;cursor:pointer;transition:.3s;position:relative}
+.logo{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid #fff;transition:.5s cubic-bezier(.68,-.55,.265,1.55);position:relative;z-index:1;animation:pulse 4s ease-in-out infinite;transform-style:preserve-3d;perspective:1000px}
+.brand{font-size:22px;font-weight:700;background:linear-gradient(45deg,#fff,#e6f2ff);-webkit-background-clip:text;color:transparent;text-shadow:0 2px 4px rgba(0,0,0,.3)}
+.header-center{display:flex;align-items:center}
+.menu{list-style:none;display:flex;gap:30px;margin:0;padding:0}
+.menu li a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;position:relative}
+.buttons{display:flex;gap:15px}
+.header-right{display:flex;align-items:center;gap:15px;margin-right:40px}
+
+/* --- HERO --- */
+.hero{position:relative;height:70vh;overflow:hidden;border-radius:12px;margin-bottom:60px}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:relative;z-index:2;background:rgba(0,0,0,.4);color:#fff;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero-overlay h1{font-size:2.5em}
+.hero-overlay p{font-size:1.2em}
+
+/* --- SERVICES --- */
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+/* --- DOCTORS --- */
+.doctor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+
+/* --- SLIDER --- */
+.slider{width:100%;max-width:890px;height:500px;margin:20px auto;overflow:hidden;border-radius:12px;position:relative}
+.slides{display:flex;height:100%;animation:slide 12s infinite}
+.slides img{width:100%;height:100%;object-fit:contain;flex-shrink:0}
+
+/* --- FOOTER --- */
+.footer-top,.footer-bottom{display:flex;justify-content:space-between;gap:30px}
+
+/* ================================================= */
+/* ================================================= */
+/* ================= RESPONSIVE ==================== */
+/* ================================================= */
+
+/* 📱 MOBILE SMALL (≤480px) */
+@media (max-width:480px){
+  .doctor-grid{grid-template-columns:1fr}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+  .slider{max-width:95%;height:240px}
+}
+
+/* 📱 MOBILE (481px – 767px) */
+@media (min-width:481px) and (max-width:767px){
+  .doctor-grid{grid-template-columns:repeat(2,1fr)}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+  .slider{max-width:95%;height:260px}
+}
+
+/* 📱 TABLET (768px – 991px) */
+@media (min-width:768px) and (max-width:991px){
+  .doctor-grid{grid-template-columns:repeat(3,1fr)}
+  .service-grid{grid-template-columns:repeat(3,1fr)}
+  .slider{max-width:90%;height:380px}
+}
+
+/* 💻 SMALL DESKTOP (992px – 1199px) */
+@media (min-width:992px) and (max-width:1199px){
+  .doctor-grid{grid-template-columns:repeat(4,1fr)}
+  .service-grid{grid-template-columns:repeat(4,1fr)}
+  .slider{max-width:1000px;height:460px}
+}
+
+/* 🖥️ LARGE DESKTOP (≥1200px) */
+@media (min-width:1200px){
+  .doctor-grid{grid-template-columns:repeat(6,1fr)}
+  .service-grid{grid-template-columns:repeat(4,1fr)}
+  .slider{max-width:1100px;height:520px}
+}
+
+/* ================= HEADER & FOOTER RESPONSIVE FIX ================= */
+
+/* HEADER RESPONSIVE */
+@media (max-width:767px){
+  .header{
+    flex-wrap:wrap;
+    padding:10px 14px;
+    height:auto;
+  }
+
+  .header-left{
+    flex:1;
+  }
+
+  .header-right{
+    margin-right:0;
+    gap:10px;
+  }
+
+  .header-center{
+    width:100%;
+    order:3;
+    margin-top:10px;
+    justify-content:center;
+  }
+
+  .menu{
+    gap:18px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .menu li a{
+    font-size:14px;
+  }
+}
+
+@media (max-width:480px){
+  .header-center{display:none}
+}
+
+/* FOOTER RESPONSIVE */
+@media (max-width:991px){
+  .footer-top,
+  .footer-bottom{
+    flex-wrap:wrap;
+    gap:24px;
+  }
+}
+
+@media (max-width:767px){
+  .footer-top,
+  .footer-bottom{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+
+  .footer-top > div,
+  .footer-bottom > div{
+    width:100%;
+  }
+}
+
+/* === END === */

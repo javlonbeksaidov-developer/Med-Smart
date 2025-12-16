@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Navbatlar - Bemor Panel</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/bemor_dashboard.css">
+  <link rel="stylesheet" href="./navbatlarim.css">
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <img src="../../rasmlar/logo.jpg" alt="Logo" class="logo">
+      <h5>Med Smart</h5>
+      <small>Bemor Panel</small>
+    </div>
+    <nav class="sidebar-menu">
+      <a href="../bemor_dashboard.html" class="menu-item">
+        <i class="fas fa-tachometer-alt"></i><span>Asosiy Panel</span>
+      </a>
+      <a href="navbatlar.html" class="menu-item active">
+        <i class="fas fa-calendar-check"></i><span>Mening Navbatlarim</span>
+      </a>
+      <a href="../xizmatlar/xizmatlar_bulimi.html" class="menu-item">
+        <i class="fas fa-stethoscope"></i><span>Xizmatlar</span>
+      </a>
+      <a href="../to'lov_tizimi/to'lov.html" class="menu-item">
+        <i class="fas fa-wallet"></i><span>To'lovlar</span>
+      </a>
+      <a href="../xabarlar/xabarlar.html" class="menu-item">
+        <i class="fas fa-envelope"></i><span>Xabarlar</span>
+      </a>
+      <a href="../sozlamalar/sozlamalar.html" class="menu-item">
+        <i class="fas fa-cog"></i><span>Sozlamalar</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <!-- HEADER -->
+    <div class="content-header">
+      <div class="header-title">
+        <h4><i class="fas fa-calendar-check"></i>Mening Navbatlarim</h4>
+        <p class="mb-0 text-muted" id="currentDateTime"></p>
+      </div>
+      <div class="user-panel">
+        <div class="user-info">
+          <div class="user-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="user-details">
+            <div class="user-name" id="userName">Bemor Foydalanuvchi</div>
+            <div class="user-role">Bemor</div>
+          </div>
+        </div>
+        <button class="btn btn-logout" onclick="chiqish()">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- CONTENT BODY -->
+    <div class="content-body">
+      <!-- YANGI NAVBAT QO'SHISH -->
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Yangi Navbat Olish</h5>
+            </div>
+            <div class="card-body">
+              <button class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#newAppointmentModal">
+                <i class="fas fa-calendar-plus me-2"></i>Yangi Navbat Olish
+              </button>
+              <p class="mt-3 text-muted">Kerakli xizmat turini tanlang va doktordan navbat oling</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KELGUSI NAVBATLAR -->
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header bg-info text-white">
+              <h5 class="mb-0"><i class="fas fa-calendar-day me-2"></i>Kelgusi Navbatlarim</h5>
+            </div>
+            <div class="card-body">
+              <div id="upcomingAppointments" class="appointments-list">
+                <!-- Kelgusi navbatlar shu yerda dinamik yuklanadi -->
+                <div class="text-center py-5">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Yuklanmoqda...</span>
+                  </div>
+                  <p class="mt-3 text-muted">Navbatlar yuklanmoqda...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- O'TGAN NAVBATLAR -->
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header bg-secondary text-white">
+              <h5 class="mb-0"><i class="fas fa-history me-2"></i>O'tgan Navbatlar Tarixi</h5>
+            </div>
+            <div class="card-body">
+              <div id="pastAppointments" class="appointments-list">
+                <!-- O'tgan navbatlar shu yerda dinamik yuklanadi -->
+                <div class="text-center py-5">
+                  <p class="text-muted">Hozircha o'tgan navbatlar mavjud emas</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YANGI NAVBAT MODALI -->
+  <div class="modal fade" id="newAppointmentModal" tabindex="-1" aria-labelledby="newAppointmentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="newAppointmentModalLabel">Yangi Navbat Olish</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="newAppointmentForm">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="serviceType" class="form-label">Xizmat Turi</label>
+<select class="form-select" id="serviceType" required>
+  <option value="">Tanlang...</option>
+  <option value="umumiy_shifokor">Umumiy shifokor qabuli</option>
+  <option value="pediatr">Pediatr konsultatsiyasi</option>
+  <option value="ginekolog">Ginekolog konsultatsiyasi</option>
+  <option value="kardiolog">Kardiolog konsultatsiyasi</option>
+  <option value="nevrolog">Nevrolog konsultatsiyasi</option>
+  <option value="stomatolog">Stomatolog tekshiruvi</option>
+  <option value="oftalmolog">Oftalmolog tekshiruvi</option>
+  <option value="dermatolog">Dermatolog konsultatsiyasi</option>
+  <option value="usm">USM tekshiruvi (qorin bo'shlig'i)</option>
+  <option value="ekg">EKG tekshiruvi</option>
+  <option value="qon_tahlili">Qon tahlillari (umumiy)</option>
+  <option value="siydik_tahlili">Siydik tahlili</option>
+  <option value="vaksinatsiya">Vaksinatsiya (bolalar)</option>
+  <option value="psixolog">Psixolog konsultatsiyasi</option>
+  <option value="fizioterapiya">Fizioterapiya muolajasi</option>
+</select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="doctorSelect" class="form-label">Doktor</label>
+                <select class="form-select" id="doctorSelect" required>
+                  <option value="">Avval xizmat turini tanlang</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="appointmentDate" class="form-label">Sana</label>
+                <input type="date" class="form-control" id="appointmentDate" required min="">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="appointmentTime" class="form-label">Vaqt</label>
+                <select class="form-select" id="appointmentTime" required>
+                  <option value="">Tanlang...</option>
+                  <option value="09:00">09:00</option>
+                  <option value="10:00">10:00</option>
+                  <option value="11:00">11:00</option>
+                  <option value="12:00">12:00</option>
+                  <option value="14:00">14:00</option>
+                  <option value="15:00">15:00</option>
+                  <option value="16:00">16:00</option>
+                  <option value="17:00">17:00</option>
+                  <option value="18:00">18:00</option>
+                  <option value="19:00">19:00</option>
+                  <option value="20:00">20:00</option>
+                  <option value="21:00">21:00</option>
+                  <option value="22:00">22:00</option>
+                  <option value="23:00">23:00</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <label for="appointmentReason" class="form-label">Shikoyat/Maqsad</label>
+              <textarea class="form-control" id="appointmentReason" rows="3" placeholder="Navbat olishingiz sababini yozing..."></textarea>
+            </div>
+            
+            <div class="alert alert-info">
+              <i class="fas fa-info-circle me-2"></i>
+              <strong>Diqqat!</strong> Navbatni bekor qilish uchun kamida 24 soat oldin xabar berishingiz kerak.
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor qilish</button>
+          <button type="button" class="btn btn-primary" onclick="createAppointment()">Navbatni Tasdiqlash</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./navbatlarim.js"></script>
+<script>
+    // ============================
+    // GLOBAL O'ZGARUVCHILAR
+    // ============================
+    const userId = localStorage.getItem('userId') || 'user_' + Math.random().toString(36).substr(2, 9);
+    
+    // Xizmatlar ma'lumotlari
+    const defaultXizmatlar = [
+        { id: 1, nomi: "Umumiy shifokor qabuli", narx: 100000, mutaxassis: "Terapevt", davomiylik: "30 daqiqa", seanslar: "1 seans", status: "faol", key: "umumiy_shifokor" },
+        { id: 2, nomi: "Pediatr konsultatsiyasi", narx: 120000, mutaxassis: "Pediatr", davomiylik: "30 daqiqa", seanslar: "1 seans", status: "faol", key: "pediatr" },
+        { id: 3, nomi: "Ginekolog konsultatsiyasi", narx: 150000, mutaxassis: "Ginekolog", davomiylik: "40 daqiqa", seanslar: "1 seans", status: "faol", key: "ginekolog" },
+        { id: 4, nomi: "Kardiolog konsultatsiyasi", narx: 180000, mutaxassis: "Kardiolog", davomiylik: "30 daqiqa", seanslar: "1 seans", status: "faol", key: "kardiolog" },
+        { id: 5, nomi: "Nevrolog konsultatsiyasi", narx: 160000, mutaxassis: "Nevrolog", davomiylik: "30 daqiqa", seanslar: "1 seans", status: "faol", key: "nevrolog" },
+        { id: 6, nomi: "Stomatolog tekshiruvi", narx: 120000, mutaxassis: "Stomatolog", davomiylik: "20-30 daqiqa", seanslar: "1 seans", status: "faol", key: "stomatolog" },
+        { id: 7, nomi: "Oftalmolog tekshiruvi", narx: 140000, mutaxassis: "Oftalmolog", davomiylik: "25 daqiqa", seanslar: "1 seans", status: "faol", key: "oftalmolog" },
+        { id: 8, nomi: "Dermatolog konsultatsiyasi", narx: 130000, mutaxassis: "Dermatolog", davomiylik: "30 daqiqa", seanslar: "1 seans", status: "faol", key: "dermatolog" },
+        { id: 9, nomi: "USM tekshiruvi (qorin bo'shlig'i)", narx: 250000, mutaxassis: "USM mutaxassisi", davomiylik: "20-30 daqiqa", seanslar: "1 seans", status: "faol", key: "usm" },
+        { id: 10, nomi: "EKG tekshiruvi", narx: 150000, mutaxassis: "Kardiolog", davomiylik: "15-20 daqiqa", seanslar: "1 seans", status: "faol", key: "ekg" },
+        { id: 11, nomi: "Qon tahlillari (umumiy)", narx: 80000, mutaxassis: "Laboratoriya mutaxassisi", davomiylik: "15 daqiqa", seanslar: "1 seans", status: "faol", key: "qon_tahlili" },
+        { id: 12, nomi: "Siydik tahlili", narx: 60000, mutaxassis: "Laboratoriya mutaxassisi", davomiylik: "10 daqiqa", seanslar: "1 seans", status: "faol", key: "siydik_tahlili" },
+        { id: 13, nomi: "Vaksinatsiya (bolalar)", narx: 100000, mutaxassis: "Pediatr", davomiylik: "15 daqiqa", seanslar: "1 seans", status: "faol", key: "vaksinatsiya" },
+        { id: 14, nomi: "Psixolog konsultatsiyasi", narx: 130000, mutaxassis: "Psixolog", davomiylik: "40 daqiqa", seanslar: "1 seans", status: "faol", key: "psixolog" },
+        { id: 15, nomi: "Fizioterapiya muolajasi", narx: 200000, mutaxassis: "Fizioterapevt", davomiylik: "30-40 daqiqa", seanslar: "5-10 seans", status: "faol", key: "fizioterapiya" }
+    ];
+
+    // ============================
+    // DOM YUKLANGANDA
+    // ============================
+    document.addEventListener("DOMContentLoaded", () => {
+        // User ID saqlash agar mavjud bo'lmasa
+        if (!localStorage.getItem('userId')) {
+            localStorage.setItem('userId', userId);
+        }
+
+        // Joriy sanani ko'rsatish
+        document.getElementById("currentDateTime").textContent = new Date().toLocaleString('uz-UZ', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+        
+        // Foydalanuvchi nomini yuklash
+        const userName = localStorage.getItem('userName') || "Bemor Foydalanuvchi";
+        document.getElementById("userName").textContent = userName;
+        
+        // Minimal sana bugungi sana
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById("appointmentDate").min = today;
+        
+        // Navbatlarni yuklash
+        loadAppointments();
+        
+        // Xizmat tanlanganda doktorlarni yuklash
+        document.getElementById("serviceType").addEventListener('change', loadDoctorsByService);
+        
+        // Modal ochilganda sana bugungi sanaga o'rnatiladi
+        document.getElementById('newAppointmentModal').addEventListener('show.bs.modal', function() {
+            document.getElementById('appointmentDate').value = today;
+        });
+        
+        // Xizmat tanlanganda ma'lumotlarni ko'rsatish
+        document.getElementById('serviceType').addEventListener('change', showServiceInfo);
+    });
+
+    // ============================
+    // ASOSIY FUNKSIYALAR
+    // ============================
+
+    // Chiqish funksiyasi
+    function chiqish() {
+        if (confirm('Tizimdan chiqishni xohlaysizmi?')) {
+            localStorage.clear();
+            window.location.href = '../../index.html';
+        }
+    }
+
+    // Xizmat turlarini HTML ga to'ldirish
+    function populateServiceTypes() {
+        const serviceSelect = document.getElementById('serviceType');
+        serviceSelect.innerHTML = '<option value="">Tanlang...</option>';
+        
+        defaultXizmatlar.forEach(xizmat => {
+            serviceSelect.innerHTML += `<option value="${xizmat.key}">${xizmat.nomi}</option>`;
+        });
+    }
+
+    // Xizmat tanlanganda doktorlarni yuklash
+    function loadDoctorsByService() {
+        const serviceType = document.getElementById('serviceType').value;
+        const doctorSelect = document.getElementById('doctorSelect');
+        
+        // Tanlangan xizmatni topish
+        const selectedService = defaultXizmatlar.find(xizmat => xizmat.key === serviceType);
+        
+        if (!selectedService) {
+            doctorSelect.innerHTML = '<option value="">Xizmat tanlang...</option>';
+            return;
+        }
+        
+        // Mutaxassislikka qarab doktorlarni olish
+        const doctors = getDoctorsBySpecialization(selectedService.mutaxassis);
+        
+        doctorSelect.innerHTML = '<option value="">Tanlang...</option>';
+        
+        doctors.forEach(doctor => {
+            doctorSelect.innerHTML += `<option value="${doctor.id}">${doctor.name} - ${doctor.specialization}</option>`;
+        });
+    }
+
+    // Xizmat tanlanganda ma'lumotlarni ko'rsatish
+    function showServiceInfo() {
+        const serviceType = document.getElementById('serviceType').value;
+        const selectedService = defaultXizmatlar.find(xizmat => xizmat.key === serviceType);
+        
+        // Ma'lumotlarni ko'rsatish uchun div yaratish yoki mavjudini topish
+        let infoDiv = document.getElementById('serviceInfo');
+        if (!infoDiv) {
+            infoDiv = document.createElement('div');
+            infoDiv.id = 'serviceInfo';
+            document.getElementById('newAppointmentForm').insertBefore(infoDiv, document.querySelector('.alert'));
+        }
+        
+        if (selectedService) {
+            infoDiv.innerHTML = `
+                <div class="service-info-modal">
+                    <h6>Xizmat ma'lumotlari:</h6>
+                    <div class="service-info-item">
+                        <span class="service-info-label">Mutaxassis:</span>
+                        <span class="service-info-value">${selectedService.mutaxassis}</span>
+                    </div>
+                    <div class="service-info-item">
+                        <span class="service-info-label">Davomiylik:</span>
+                        <span class="service-info-value">${selectedService.davomiylik}</span>
+                    </div>
+                    <div class="service-info-item">
+                        <span class="service-info-label">Seanslar:</span>
+                        <span class="service-info-value">${selectedService.seanslar}</span>
+                    </div>
+                    <div class="service-info-item">
+                        <span class="service-info-label">Narx:</span>
+                        <span class="service-info-value">${selectedService.narx.toLocaleString()} so'm</span>
+                    </div>
+                </div>
+            `;
+            infoDiv.style.display = 'block';
+        } else {
+            infoDiv.style.display = 'none';
+        }
+    }
+
+    // Mutaxassislikka qarab doktorlarni olish
+    function getDoctorsBySpecialization(specialization) {
+        // Barcha doktorlar ro'yxati
+        const allDoctors = [
+            // Terapevtlar
+            { id: 101, name: 'Dr. Aliyev Olim', specialization: 'Terapevt', experience: '15 yil', rating: 4.8 },
+            { id: 102, name: 'Dr. Karimova Nozima', specialization: 'Terapevt', experience: '12 yil', rating: 4.7 },
+            
+            // Pediatrlar
+            { id: 201, name: 'Dr. Toshpo\'latova Zilola', specialization: 'Pediatr', experience: '10 yil', rating: 4.9 },
+            { id: 202, name: 'Dr. Abdullayeva Malika', specialization: 'Pediatr', experience: '8 yil', rating: 4.6 },
+            
+            // Ginekologlar
+            { id: 301, name: 'Dr. Hasanova Zuhra', specialization: 'Ginekolog', experience: '18 yil', rating: 4.9 },
+            { id: 302, name: 'Dr. Yusupova Feruza', specialization: 'Ginekolog', experience: '14 yil', rating: 4.8 },
+            
+            // Kardiologlar
+            { id: 401, name: 'Dr. Sharipov Jasur', specialization: 'Kardiolog', experience: '20 yil', rating: 5.0 },
+            { id: 402, name: 'Dr. Ismoilova Dildora', specialization: 'Kardiolog', experience: '16 yil', rating: 4.8 },
+            
+            // Nevrologlar
+            { id: 501, name: 'Dr. Tursunov Farhod', specialization: 'Nevrolog', experience: '17 yil', rating: 4.7 },
+            { id: 502, name: 'Dr. Qodirova Nigora', specialization: 'Nevrolog', experience: '11 yil', rating: 4.6 },
+            
+            // Stomatologlar
+            { id: 601, name: 'Dr. Samadov Rustam', specialization: 'Stomatolog', experience: '13 yil', rating: 4.9 },
+            { id: 602, name: 'Dr. Xamidova Laylo', specialization: 'Stomatolog', experience: '9 yil', rating: 4.7 },
+            
+            // Oftalmologlar
+            { id: 701, name: 'Dr. Jabborov Bahrom', specialization: 'Oftalmolog', experience: '19 yil', rating: 4.8 },
+            { id: 702, name: 'Dr. Sodiqova Mohira', specialization: 'Oftalmolog', experience: '7 yil', rating: 4.5 },
+            
+            // Dermatologlar
+            { id: 801, name: 'Dr. Nosirova Munisa', specialization: 'Dermatolog', experience: '12 yil', rating: 4.7 },
+            { id: 802, name: 'Dr. Karimov Shohrux', specialization: 'Dermatolog', experience: '10 yil', rating: 4.6 },
+            
+            // USM mutaxassislari
+            { id: 901, name: 'Dr. Abdullayev Sherzod', specialization: 'USM mutaxassisi', experience: '14 yil', rating: 4.9 },
+            { id: 902, name: 'Dr. Toshmatova Zarina', specialization: 'USM mutaxassisi', experience: '8 yil', rating: 4.7 },
+            
+            // Laboratoriya mutaxassislari
+            { id: 1001, name: 'Dr. Xolmirzayeva Noila', specialization: 'Laboratoriya mutaxassisi', experience: '11 yil', rating: 4.8 },
+            { id: 1002, name: 'Dr. G\'aniyeva Madina', specialization: 'Laboratoriya mutaxassisi', experience: '6 yil', rating: 4.5 },
+            
+            // Psixologlar
+            { id: 1101, name: 'Dr. Nazarova Dilbar', specialization: 'Psixolog', experience: '13 yil', rating: 4.9 },
+            { id: 1102, name: 'Dr. Ortiqov Jahongir', specialization: 'Psixolog', experience: '9 yil', rating: 4.7 },
+            
+            // Fizioterapevtlar
+            { id: 1201, name: 'Dr. Toshpo\'latov Bobur', specialization: 'Fizioterapevt', experience: '16 yil', rating: 4.8 },
+            { id: 1202, name: 'Dr. Sa\'dullayeva Malohat', specialization: 'Fizioterapevt', experience: '10 yil', rating: 4.6 }
+        ];
+        
+        // Mutaxassislikka qarab filtr
+        return allDoctors.filter(doctor => 
+            doctor.specialization.toLowerCase().includes(specialization.toLowerCase()) ||
+            specialization.toLowerCase().includes(doctor.specialization.toLowerCase())
+        );
+    }
+
+    // Xona raqamlarini qaytarish
+    function getRoomNumber(serviceType) {
+        const roomMapping = {
+            'umumiy_shifokor': '101-A',
+            'pediatr': '102-B',
+            'ginekolog': '201-A',
+            'kardiolog': '202-B',
+            'nevrolog': '203-A',
+            'stomatolog': '301-A',
+            'oftalmolog': '302-B',
+            'dermatolog': '303-A',
+            'usm': 'UZI-1',
+            'ekg': 'EKG-1',
+            'qon_tahlili': 'LAB-1',
+            'siydik_tahlili': 'LAB-2',
+            'vaksinatsiya': '104-B',
+            'psixolog': '401-A',
+            'fizioterapiya': 'FIZIO-1'
+        };
+        
+        return roomMapping[serviceType] || '101-A';
+    }
+
+    // ============================
+    // LOCALSTORAGE FUNKSIYALARI
+    // ============================
+
+    // LocalStorage'dan navbatlarni olish
+    function getAppointmentsFromStorage() {
+        try {
+            const appointments = localStorage.getItem('userAppointments_' + userId);
+            return appointments ? JSON.parse(appointments) : [];
+        } catch (error) {
+            console.error('LocalStorage\'dan navbatlarni olishda xatolik:', error);
+            return [];
+        }
+    }
+
+    // LocalStorage'ga navbatlarni saqlash
+    function saveAppointmentsToStorage(appointments) {
+        try {
+            localStorage.setItem('userAppointments_' + userId, JSON.stringify(appointments));
+            return true;
+        } catch (error) {
+            console.error('LocalStorage\'ga navbatlarni saqlashda xatolik:', error);
+            return false;
+        }
+    }
+
+    // ============================
+    // NAVBAT OPERATSIYALARI (YANGILANGAN)
+    // ============================
+
+    // Yangi navbat yaratish (YANGILANGAN - TO'LOVGA INTEGRATSIYA)
+    function createAppointment() {
+        const form = document.getElementById('newAppointmentForm');
+        
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+        
+        const serviceType = document.getElementById('serviceType').value;
+        const doctorSelect = document.getElementById('doctorSelect');
+        const doctorInfo = doctorSelect.options[doctorSelect.selectedIndex].text;
+        const date = document.getElementById('appointmentDate').value;
+        const time = document.getElementById('appointmentTime').value;
+        const reason = document.getElementById('appointmentReason').value;
+        
+        // Tanlangan xizmatni topish
+        const selectedService = defaultXizmatlar.find(xizmat => xizmat.key === serviceType);
+        
+        if (!selectedService) {
+            alert('Iltimos, xizmat turini tanlang!');
+            return;
+        }
+        
+        // Doktor tanlanmagan bo'lsa
+        if (!doctorSelect.value) {
+            alert('Iltimos, doktorni tanlang!');
+            return;
+        }
+        
+        // Doktor ID va nomini ajratish
+        const doctorParts = doctorInfo.split(' - ');
+        const doctorFullName = doctorParts[0] || doctorInfo;
+        const specialization = doctorParts[1] || selectedService.mutaxassis;
+        
+        // Yangi navbat obyekti
+        const newAppointment = {
+            id: Date.now(),
+            doctor: doctorFullName,
+            specialization: specialization,
+            service: selectedService.nomi,
+            serviceType: serviceType,
+            serviceDetails: {
+                narx: selectedService.narx,
+                davomiylik: selectedService.davomiylik,
+                seanslar: selectedService.seanslar
+            },
+            date: date,
+            time: time,
+            room: getRoomNumber(serviceType),
+            status: 'upcoming',
+            reason: reason || 'Tafsilot kiritilmagan',
+            createdAt: new Date().toISOString(),
+            patientName: localStorage.getItem('userName') || 'Bemor Foydalanuvchi',
+            patientId: localStorage.getItem('userId') || userId,
+            paymentStatus: 'pending' // Yangi qo'shildi
+        };
+        
+        // LocalStorage'dan mavjud navbatlarni olish
+        let appointments = getAppointmentsFromStorage();
+        
+        // Yangi navbatni qo'shish
+        appointments.push(newAppointment);
+        
+        // LocalStorage'ga saqlash
+        if (saveAppointmentsToStorage(appointments)) {
+            // 1. To'lov ma'lumotlarini yaratish
+            const paymentData = {
+                appointmentId: newAppointment.id,
+                service: newAppointment.service,
+                doctor: newAppointment.doctor,
+                date: newAppointment.date,
+                time: newAppointment.time,
+                amount: newAppointment.serviceDetails.narx,
+                appointmentData: newAppointment
+            };
+            
+            // 2. To'lov ma'lumotlarini saqlash
+            localStorage.setItem('pendingAppointmentPayment', JSON.stringify(paymentData));
+            
+            // 3. Xabar va yo'naltirish
+            alert(`
+                ✅ Navbat muvaffaqiyatli band qilindi!
+                
+                Xizmat: ${selectedService.nomi}
+                Narx: ${selectedService.narx.toLocaleString()} so'm
+                Sana: ${formatDate(date)} ${time}
+                Doktor: ${doctorFullName}
+                
+                To'lov qilish uchun to'lov sahifasiga yo'naltirilmoqdasiz...
+            `);
+            
+            // 4. Modalni yopish
+            const modal = bootstrap.Modal.getInstance(document.getElementById('newAppointmentModal'));
+            modal.hide();
+            
+            // 5. Formani tozalash
+            form.reset();
+            
+            // 6. Ma'lumotlar panelini yashirish
+            const infoDiv = document.getElementById('serviceInfo');
+            if (infoDiv) infoDiv.style.display = 'none';
+            
+            // 7. Navbatlarni yangilash
+            loadAppointments();
+            
+            // 8. To'lov sahifasiga yo'naltirish (2 soniyadan keyin)
+            setTimeout(() => {
+                window.location.href = '../to\'lov_tizimi/to\'lov.html';
+            }, 2000);
+            
+        } else {
+            alert('Navbatni saqlashda xatolik yuz berdi. Iltimos, qayta urinib ko\'ring.');
+        }
+    }
+
+    // Navbatni bekor qilish (YANGILANGAN - TO'LOVNI HAM BEKOR QILISH)
+    function cancelAppointment(appointmentId) {
+        if (confirm('Bu navbatni bekor qilishni xohlaysizmi? Bekor qilish uchun 24 soat oldin xabar berishingiz kerak.')) {
+            // LocalStorage'dan mavjud navbatlarni olish
+            let appointments = getAppointmentsFromStorage();
+            
+            // Navbatni topish va statusini o'zgartirish
+            appointments = appointments.map(appointment => {
+                if (appointment.id == appointmentId) {
+                    return { ...appointment, status: 'cancelled' };
+                }
+                return appointment;
+            });
+            
+            // LocalStorage'ga yangilangan ro'yxatni saqlash
+            if (saveAppointmentsToStorage(appointments)) {
+                // To'lovni ham bekor qilish
+                removePaymentForAppointment(appointmentId);
+                
+                alert('Navbat bekor qilindi va to\'lov ham bekor qilindi.');
+                loadAppointments(); // Ro'yxatni yangilash
+            } else {
+                alert('Navbatni bekor qilishda xatolik yuz berdi.');
+            }
+        }
+    }
+
+    // ============================
+    // NAVBATLARNI YUKLASH VA KO'RSATISH
+    // ============================
+
+    // LocalStorage'dan navbatlarni yuklash va ko'rsatish
+    function loadAppointments() {
+        const appointments = getAppointmentsFromStorage();
+        
+        if (appointments.length === 0) {
+            // Demo ma'lumotlarni yaratish (faqat birinchi marta)
+            createDemoAppointments();
+            return;
+        }
+        
+        // Bugungi sana
+        const today = new Date().toISOString().split('T')[0];
+        
+        // Kelgusi va o'tgan navbatlarni ajratish
+        const upcoming = appointments.filter(app => 
+            (app.status === 'upcoming' && app.date >= today) || 
+            app.status === 'upcoming'
+        ).sort((a, b) => new Date(a.date + 'T' + a.time) - new Date(b.date + 'T' + b.time));
+        
+        const past = appointments.filter(app => 
+            (app.status === 'completed' || (app.date < today && app.status !== 'cancelled')) ||
+            app.status === 'cancelled'
+        ).sort((a, b) => new Date(b.date + 'T' + b.time) - new Date(a.date + 'T' + a.time));
+        
+        // Navbatlarni ko'rsatish
+        renderAppointmentsFromStorage('upcoming', upcoming);
+        renderAppointmentsFromStorage('past', past);
+    }
+
+    // Demo ma'lumotlarni yaratish
+    function createDemoAppointments() {
+        const demoAppointments = [
+            {
+                id: 1,
+                doctor: "Dr. Aliyev Olim",
+                specialization: "Terapevt",
+                service: "Umumiy shifokor qabuli",
+                serviceType: "umumiy_shifokor",
+                serviceDetails: {
+                    narx: 100000,
+                    davomiylik: "30 daqiqa",
+                    seanslar: "1 seans"
+                },
+                date: getFutureDate(2),
+                time: "10:00",
+                room: "101-A",
+                status: "upcoming",
+                reason: "Qalqonsimon bez tekshiruvi",
+                createdAt: new Date().toISOString(),
+                patientName: localStorage.getItem('userName') || "Bemor Foydalanuvchi",
+                patientId: userId,
+                paymentStatus: "pending"
+            },
+            {
+                id: 2,
+                doctor: "Dr. Hasanova Zuhra",
+                specialization: "Ginekolog",
+                service: "Ginekolog konsultatsiyasi",
+                serviceType: "ginekolog",
+                serviceDetails: {
+                    narx: 150000,
+                    davomiylik: "40 daqiqa",
+                    seanslar: "1 seans"
+                },
+                date: getFutureDate(3),
+                time: "14:30",
+                room: "201-A",
+                status: "upcoming",
+                reason: "Davriy tekshiruv",
+                createdAt: new Date().toISOString(),
+                patientName: localStorage.getItem('userName') || "Bemor Foydalanuvchi",
+                patientId: userId,
+                paymentStatus: "pending"
+            },
+            {
+                id: 3,
+                doctor: "Dr. Xolmirzayeva Noila",
+                specialization: "Laboratoriya mutaxassisi",
+                service: "Qon tahlillari (umumiy)",
+                serviceType: "qon_tahlili",
+                serviceDetails: {
+                    narx: 80000,
+                    davomiylik: "15 daqiqa",
+                    seanslar: "1 seans"
+                },
+                date: getPastDate(5),
+                time: "09:00",
+                room: "LAB-1",
+                status: "completed",
+                diagnosis: "Qon tahlili natijalari normal",
+                createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+                patientName: localStorage.getItem('userName') || "Bemor Foydalanuvchi",
+                patientId: userId,
+                paymentStatus: "paid"
+            }
+        ];
+        
+        // Demo ma'lumotlarni saqlash
+        saveAppointmentsToStorage(demoAppointments);
+        
+        // Navbatlarni yuklash
+        loadAppointments();
+    }
+
+    // Kelajakdagi sana olish
+    function getFutureDate(days) {
+        const date = new Date();
+        date.setDate(date.getDate() + days);
+        return date.toISOString().split('T')[0];
+    }
+
+    // O'tgan sana olish
+    function getPastDate(days) {
+        const date = new Date();
+        date.setDate(date.getDate() - days);
+        return date.toISOString().split('T')[0];
+    }
+
+    // LocalStorage'dan olingan navbatlarni ko'rsatish
+    function renderAppointmentsFromStorage(type, appointments) {
+        const container = document.getElementById(type === 'upcoming' ? 'upcomingAppointments' : 'pastAppointments');
+        
+        if (appointments.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-calendar-times"></i>
+                    <h5>Hozircha ${type === 'upcoming' ? 'kelgusi' : "o'tgan"} navbatlar mavjud emas</h5>
+                    ${type === 'upcoming' ? '<p>Yangi navbat olish uchun yuqoridagi tugmani bosing</p>' : ''}
+                </div>
+            `;
+            return;
+        }
+        
+        let html = '';
+        
+        appointments.forEach(appointment => {
+            const statusText = {
+                'upcoming': 'Kutilmoqda',
+                'completed': 'Yakunlangan',
+                'cancelled': 'Bekor qilingan'
+            }[appointment.status] || appointment.status;
+            
+            const statusClass = {
+                'upcoming': 'status-upcoming',
+                'completed': 'status-completed',
+                'cancelled': 'status-cancelled'
+            }[appointment.status] || '';
+            
+            const itemClass = type === 'past' ? 'past' : appointment.status;
+            
+            // To'lov statusini tekshirish
+            const paymentBadge = appointment.paymentStatus === 'paid' ? 
+                '<span class="badge bg-success ms-2"><i class="fas fa-check-circle me-1"></i>To\'langan</span>' : 
+                '<span class="badge bg-warning ms-2"><i class="fas fa-clock me-1"></i>To\'lanishi kerak</span>';
+            
+            let countdownHtml = '';
+            if (type === 'upcoming' && appointment.status === 'upcoming') {
+                countdownHtml = `<div class="countdown-timer" data-date="${appointment.date}" data-time="${appointment.time}">
+                    Navbatga qolgan vaqt: <span class="countdown-text"></span>
+                </div>`;
+            }
+            
+            let diagnosisHtml = '';
+            if (appointment.diagnosis) {
+                diagnosisHtml = `<p class="text-muted mb-1"><i class="fas fa-file-medical-alt me-1"></i>Tashxis: ${appointment.diagnosis}</p>`;
+            }
+            
+            // Xizmat tafsilotlari
+            let serviceDetailsHtml = '';
+            if (appointment.serviceDetails) {
+                serviceDetailsHtml = `
+                    <div class="service-details mt-2">
+                        <span class="badge bg-info me-2"><i class="fas fa-clock me-1"></i>${appointment.serviceDetails.davomiylik}</span>
+                        <span class="badge bg-success me-2"><i class="fas fa-money-bill-wave me-1"></i>${appointment.serviceDetails.narx ? appointment.serviceDetails.narx.toLocaleString() + ' so\'m' : 'Narx belgilanmagan'}</span>
+                        <span class="badge bg-warning"><i class="fas fa-repeat me-1"></i>${appointment.serviceDetails.seanslar}</span>
+                        ${paymentBadge}
+                    </div>
+                `;
+            }
+            
+            // To'lov tugmasi (agar to'lanmagan bo'lsa)
+            const paymentButton = appointment.paymentStatus !== 'paid' && appointment.status === 'upcoming' ? 
+                `<button class="btn-action btn-payment" onclick="openPaymentForAppointment(${appointment.id})" style="background-color: #28a745; color: white;">
+                    <i class="fas fa-credit-card me-1"></i>To'lash
+                </button>` : '';
+            
+            html += `
+                <div class="appointment-item ${itemClass}">
+                    <div class="appointment-info">
+                        <h6>${appointment.service}</h6>
+                        <p class="doctor-name mb-1"><i class="fas fa-user-md me-1"></i>${appointment.doctor} ${appointment.specialization ? `(${appointment.specialization})` : ''}</p>
+                        <p class="text-muted mb-1"><i class="fas fa-file-medical me-1"></i>${appointment.reason}</p>
+                        ${diagnosisHtml}
+                        ${serviceDetailsHtml}
+                        ${appointment.room ? `<p class="text-muted mb-1 mt-2"><i class="fas fa-door-open me-1"></i>Xona: ${appointment.room}</p>` : ''}
+                        <span class="appointment-status ${statusClass}">${statusText}</span>
+                    </div>
+                    <div class="appointment-time">
+                        <div class="time-badge">
+                            <i class="far fa-clock me-1"></i>${appointment.time}
+                        </div>
+                        <div class="appointment-date">
+                            <i class="far fa-calendar me-1"></i>${formatDate(appointment.date)}
+                        </div>
+                        ${countdownHtml}
+                        ${type === 'upcoming' && appointment.status === 'upcoming' ? `
+                        <div class="appointment-actions">
+                            ${paymentButton}
+                            <button class="btn-action btn-cancel" onclick="cancelAppointment(${appointment.id})">
+                                <i class="fas fa-times me-1"></i>Bekor qilish
+                            </button>
+                            <button class="btn-action btn-details" onclick="viewAppointmentDetails(${appointment.id})">
+                                <i class="fas fa-info-circle me-1"></i>Tafsilotlar
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        });
+        
+        container.innerHTML = html;
+        
+        // Countdown timerlarni ishga tushirish
+        if (type === 'upcoming') {
+            updateCountdowns();
+            setInterval(updateCountdowns, 60000); // Har minutda yangilash
+        }
+    }
+
+    // ============================
+    // TO'LOV INTEGRATSIYASI FUNKSIYALARI
+    // ============================
+
+    // Navbat uchun to'lov sahifasini ochish
+    function openPaymentForAppointment(appointmentId) {
+        const appointments = getAppointmentsFromStorage();
+        const appointment = appointments.find(app => app.id == appointmentId);
+        
+        if (!appointment) {
+            alert("Navbat topilmadi!");
+            return;
+        }
+        
+        // To'lov ma'lumotlarini yaratish
+        const paymentData = {
+            appointmentId: appointment.id,
+            service: appointment.service,
+            doctor: appointment.doctor,
+            date: appointment.date,
+            time: appointment.time,
+            amount: appointment.serviceDetails.narx,
+            appointmentData: appointment
+        };
+        
+        // To'lov ma'lumotlarini saqlash
+        localStorage.setItem('pendingAppointmentPayment', JSON.stringify(paymentData));
+        
+        // To'lov sahifasiga yo'naltirish
+        window.location.href = '../to\'lov_tizimi/to\'lov.html';
+    }
+
+    // Navbat bekor qilinganda to'lovni o'chirish
+    function removePaymentForAppointment(appointmentId) {
+        const userId = localStorage.getItem('userId');
+        let payments = JSON.parse(localStorage.getItem('userPayments_' + userId)) || [];
+        
+        // To'lovni topish va o'chirish
+        payments = payments.filter(payment => payment.appointmentId !== appointmentId);
+        
+        // Yangilangan ro'yxatni saqlash
+        localStorage.setItem('userPayments_' + userId, JSON.stringify(payments));
+    }
+
+    // ============================
+    // YORDAMCHI FUNKSIYALAR
+    // ============================
+
+    // Sanani formatlash
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        return date.toLocaleDateString('uz-UZ', options);
+    }
+
+    // Vaqt hisoblagichlarini yangilash
+    function updateCountdowns() {
+        document.querySelectorAll('.countdown-timer').forEach(timer => {
+            const date = timer.getAttribute('data-date');
+            const time = timer.getAttribute('data-time');
+            const appointmentDateTime = new Date(`${date}T${time}`);
+            const now = new Date();
+            const diffMs = appointmentDateTime - now;
+            
+            if (diffMs <= 0) {
+                timer.querySelector('.countdown-text').textContent = 'Vaqt o\'tgan';
+                return;
+            }
+            
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+            
+            let countdownText = '';
+            if (days > 0) {
+                countdownText += `${days} kun `;
+            }
+            if (hours > 0 || days > 0) {
+                countdownText += `${hours} soat `;
+            }
+            countdownText += `${minutes} daqiqa`;
+            
+            timer.querySelector('.countdown-text').textContent = countdownText;
+        });
+    }
+
+    // Navbat tafsilotlarini ko'rish
+    function viewAppointmentDetails(appointmentId) {
+        const appointments = getAppointmentsFromStorage();
+        const appointment = appointments.find(app => app.id == appointmentId);
+        
+        if (appointment) {
+            const details = `
+                Navbat ID: ${appointment.id}
+                Doktor: ${appointment.doctor}
+                Xizmat: ${appointment.service}
+                Sana: ${formatDate(appointment.date)}
+                Vaqt: ${appointment.time}
+                Xona: ${appointment.room}
+                Holat: ${appointment.status === 'upcoming' ? 'Kutilmoqda' : appointment.status === 'completed' ? 'Yakunlangan' : 'Bekor qilingan'}
+                To'lov holati: ${appointment.paymentStatus === 'paid' ? 'To\'langan' : 'To\'lanmagan'}
+                Sabab: ${appointment.reason}
+                ${appointment.serviceDetails ? `Narx: ${appointment.serviceDetails.narx ? appointment.serviceDetails.narx.toLocaleString() + ' so\'m' : 'Narx belgilanmagan'}` : ''}
+                ${appointment.diagnosis ? `Tashxis: ${appointment.diagnosis}` : ''}
+                Yaratilgan: ${new Date(appointment.createdAt).toLocaleString('uz-UZ')}
+            `;
+            
+            alert(details);
+        } else {
+            alert('Navbat topilmadi.');
+        }
+    }
+</script>
+</body>
+</html>
